@@ -17,3 +17,10 @@ The first line instantiates a Sensor of type DigitalInputCounter. The second lin
 Configuration Paths
 Some Sensors and Transports have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` in a browser will bring up the following web page that's hosted by the MCU itself:
 
+![image](https://user-images.githubusercontent.com/15186790/76421208-b52c6680-6379-11ea-9470-a4b01c984927.png)
+
+"Device information" does not display any information at this time.
+"Configure device" will be explained below.
+"Restart device" will restart the MCU.
+"Reset device" will erase all the network information and all the Sensor and Transport configuration, and the program. The MCU will be returned to the way it came from the factory.
+
