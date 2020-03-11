@@ -51,6 +51,7 @@ The other menu items ("sensors" and "transports") are there only if you've provi
 Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - the one for the DigitalInputCounter Sensor, the one for the Frequency Transport, and the one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
 
 As of this writing (March 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
+
 ** SENSORS **
 - AnalogInput: Read delay (Number of milliseconds between each analogRead(A0))
 - DigitalInputValue: none
@@ -72,3 +73,6 @@ As of this writing (March 2020), here are the ** possible ** configurable parame
 - VoltageDivider: Voltage in; Resistance (ohms) of R1
 - SKOutputNumber, SKOutputInt, SKOutputBool, SKOutputString: Signal K data path
 
+In every case of a configurable value, that value can be set in `main.cpp`, but by making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transport is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the sample size where you want it.
+
+Even though a Sensor or Transport has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, `auto* pAnalogInput = new AnalogInput();` creates an AnalogInput Sensor whose Read Delay will be the default 200 ms, and which can't be configured. On the other hand, `auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");` creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/sensors/analogInput"`).
