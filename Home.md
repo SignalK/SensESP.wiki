@@ -6,7 +6,8 @@ The best way to learn how to use SensESP is by looking at a few examples. In the
 
 Transports
 A Transport is an object that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
-```  auto* pSensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
+```
+     auto* pSensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
      
      pSensor->connectTo(new Frequency(multiplier, config_path_calibrate))
             ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));
