@@ -14,6 +14,20 @@ A Transport is an object that takes a value as input (from a Sensor, or from ano
 ```
 The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transport of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transport whose purpose is to send a value to the Signal K server.
 
+A much more complex example is `temperature_sender.cpp`, where the meat of the program is this:
+```
+auto* pAnalogInput = new AnalogInput();
+
+pAnalogInput->connectTo(new AnalogVoltage()) -> 
+              connectTo(new VoltageDividerR2(R1, Vin, "/gen/temp/sender")) -> 
+              connectTo(new TemperatureInterpreter("/gen/temp/curve")) -> 
+              connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate")) -> 
+              connectTo(new SKOutputNumber(sk_path, "/gen/temp/sk"));
+```
+In this example, there is still only one Sensor (AnalogInput), but several Transports, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
+
+You can also include multiple Sensors, each with at least one Transport, in the same program, such as combining both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
+
 ### Configuration Paths
 Some Sensors and Transports have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` (the IP address of the MCU I'm currently using as my example) in a browser will bring up the following web page that's hosted by the MCU itself:
 
