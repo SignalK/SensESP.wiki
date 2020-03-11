@@ -9,7 +9,8 @@ A Transport is an object that takes a value as input (from a Sensor, or from ano
 ```  auto* pSensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
      
      pSensor->connectTo(new Frequency(multiplier, config_path_calibrate))
-            ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));```
+            ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));
+```
 The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transport of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transport whose purpose is to send a value to the Signal K server.
 
 Configuration Paths
