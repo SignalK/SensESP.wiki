@@ -2,7 +2,7 @@ SensESP is a library of functions that makes it relatively simple to create a pr
 
 As the end user, you create a single `main.cpp` file, most of which will be boilerplate - all the code necessary to connect to your network and your SignalK server. Then, with only a few lines of code, you create an instance of a sensor, process the data from the sensor, then send the final result to the Signal K server.
 
-The best way to learn how to use SensESP is by looking at a few examples. In the /examples folder, `rpm_counter.cpp` is a good one to start with, as it illustrates a simple implementation - reading the value of a sensor connected to a GPIO pin on the MCU, converting that value to hertz (the native unit of measurement for a tachometer in Signal K), then sending the value in hertz to the Signal K server.
+The best way to learn how to use SensESP is by looking at a few examples. In the `/examples` folder, `rpm_counter.cpp` is a good one to start with, as it illustrates a simple implementation - reading the value of a sensor connected to a GPIO pin on the MCU, converting that value to hertz (the native unit of measurement for a tachometer in Signal K), then sending the value in hertz to the Signal K server.
 
 ### Transports
 A Transport is an object that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
