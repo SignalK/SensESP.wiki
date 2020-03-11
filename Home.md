@@ -37,12 +37,13 @@ Some Sensors and Transports have parameters that can be configured "live", by ac
 ![image](https://user-images.githubusercontent.com/15186790/76421208-b52c6680-6379-11ea-9470-a4b01c984927.png)
 
 "Device information" does not display any information at this time.
-"Configure device" will be explained below.
+"Configure device" is explained below.
 "Restart device" will restart the MCU.
 "Reset device" will erase all the network information and all the Sensor and Transport configuration, and the program. The MCU will be returned to the way it came from the factory.
 
 Click on "Configure device" to bring up the /setup page, which will look something like this:
-![image](https://user-images.githubusercontent.com/15186790/76421727-7fd44880-637a-11ea-9478-11a0b181bed6.png)
+
+![image](https://user-images.githubusercontent.com/15186790/76452887-33076680-63a8-11ea-99d6-19ada7b53c64.png)
 
 The only menu item that will always be present is "system", which has two sub-menus: "networking" (which lets you see and edit your wifi SSID and password, and the MCU's hostname), and "sk", which displays some networking info, but can't yet be used for editing that info, although it looks like it can.
 
