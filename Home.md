@@ -15,7 +15,7 @@ A Transport is an object that takes a value as input (from a Sensor, or from ano
 The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transport of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transport whose purpose is to send a value to the Signal K server.
 
 Configuration Paths
-Some Sensors and Transports have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` in a browser will bring up the following web page that's hosted by the MCU itself:
+Some Sensors and Transports have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` (the IP address of the MCU I'm currently using as my example) in a browser will bring up the following web page that's hosted by the MCU itself:
 
 ![image](https://user-images.githubusercontent.com/15186790/76421208-b52c6680-6379-11ea-9470-a4b01c984927.png)
 
@@ -24,3 +24,10 @@ Some Sensors and Transports have parameters that can be configured "live", by ac
 "Restart device" will restart the MCU.
 "Reset device" will erase all the network information and all the Sensor and Transport configuration, and the program. The MCU will be returned to the way it came from the factory.
 
+Click on "Configure device" to bring up the /setup page, which will look something like this:
+![image](https://user-images.githubusercontent.com/15186790/76421727-7fd44880-637a-11ea-9478-11a0b181bed6.png)
+The only menu item that will always be present is "system", which has two sub-menus: "networking" (which lets you see and edit your wifi SSID and password, and the MCU's hostname), and "sk", which displays some networking info, but can't yet be used for editing that info, although it looks like it can.
+
+The other menu items ("sensors" and "transports") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transports in `main.cpp`. And the names - in this case, "sensors" and "transports", are completely up to you - you can call them "fred" and "barney" if you like.
+
+Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - the one for the DigitalInputCounter Sensor, the one for the Frequency Transport, and the one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do.
