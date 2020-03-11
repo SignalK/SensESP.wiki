@@ -79,7 +79,13 @@ Even though a Sensor or Transport has the ability to be configurable, it won't b
 ```
 auto* pAnalogInput = new AnalogInput();
 ```
-creates an AnalogInput Sensor whose Read Delay will be the default 200 ms, and which can't be configured. On the other hand, 
+creates an AnalogInput Sensor whose Read Delay will be the default 200 ms, and which can't be configured. 
+```
+auto* pAnalogInput = new AnalogInput(250);
+```
+creates a Sensor with a 250 ms Read Delay that still can't be adjusted in real time, because of the lack of a config_path parameter.
+
+But
 ```
 auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");
 ```
