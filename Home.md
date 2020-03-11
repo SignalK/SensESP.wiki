@@ -90,3 +90,17 @@ But
 auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");
 ```
 creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/sensors/analogInput"`).
+
+Your configuration path parameter can be passed with a variable you create, like this:
+```
+const char* sensor_config_path = "/sensors/analogInput";
+auto* pAnalogInput = new AnalogInput(250, sensor_config_path);
+```
+or by putting the configuration path String directly into the parameter list of the constructor, like this:
+```
+auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");
+```
+
+All configuration paths must begin with a forward slash.
+
+
