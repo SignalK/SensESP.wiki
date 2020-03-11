@@ -48,14 +48,14 @@ The other menu items ("sensors" and "transports") are there only if you've provi
 Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - the one for the DigitalInputCounter Sensor, the one for the Frequency Transport, and the one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
 
 As of this writing (March 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
-SENSORS
-AnalogInput: Read delay (Number of milliseconds between each analogRead(A0))
-DigitalInputValue: none
-DigitalInputCounter: Read delay (The time, in milliseconds, between each read of the input)
+## SENSORS
+- AnalogInput: Read delay (Number of milliseconds between each analogRead(A0))
+- DigitalInputValue: none
+- DigitalInputCounter: Read delay (The time, in milliseconds, between each read of the input)
 GPSInput: none
 OneWireTemperature: OneWire address (the unique address of the specific sensor being used)
 
-TRANSFORMS
+## TRANSFORMS
 AnalogVoltage: none
 AngleCorrection: Constant offset (value to be added, in radians); Minimum angle value (pi, or 0)
 ChangeFilter: Minimum delta (Minimum difference in change of value before forwarding); Maximum delta (maximum difference in change of value to allow forwarding); Max skips (maximum number of consecutive filtered values before one is allowed through)
