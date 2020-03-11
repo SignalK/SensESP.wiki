@@ -47,7 +47,7 @@ Click on "Configure device" to bring up the /setup page, which will look somethi
 
 The only menu item that will always be present is "system", which has two sub-menus: "networking" (which lets you see and edit your wifi SSID and password, and the MCU's hostname), and "sk", which displays some networking info, but can't yet be used for editing that info, although it looks like it can.
 
-The other menu items ("sensors" and "transports") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transports in `main.cpp`. And the names - in this case, "sensors" and "transports", are completely up to you - you can call them "fred" and "barney" if you like.
+The other menu item(s) (in this example, only "blackWater") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transports in `main.cpp`. Naming of these is important, and covered below.
 
 Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - the one for the DigitalInputCounter Sensor, the one for the Frequency Transport, and the one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
 
@@ -102,6 +102,19 @@ or by putting the configuration path String directly into the parameter list of 
 auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");
 ```
 
-All configuration paths must begin with a forward slash.
+### Naming Configuration Paths
+The naming of the paths is important, especially when you have multiple Sensors and / or multiple Transports in your `main.cpp`, so to be safe, please follow these guidelines:
+- Every configuration path name MUST begin with a forward slash.
+- Use two levels in your names, so that they look like `"/firstLevel/secondLevel"`, with the first level being a word that groups entries together in a logical manner, and the second level referring to the specific Sensor or Transport that the configuration path relates to. For example:
+
+Two Sensors (one for black water and one for fresh water), each using a Moving Average Transport and outputting to the Signal K Server with SKOutputNumber:
+- "/blackWater/analogInput" (for the blackwater AnalogInput() constructor in `main.cpp`)
+- "/blackWater/movingAvg" (for the blackwater MovingAverage() constructor in `main.cpp`)
+- "/blackWater/skPath" (for the blackwater SKOutputNumber() constructor in `main.cpp`)
+- "/freshWater/analogInput" (for the fresh water AnalogInput() constructor)
+- "/freshWater/movingAvg" (for the fresh water MovingAverage() constructor)
+- "/freshWater/skPath" (for the fresh water SKOutputNumber() constructor)
+
+This will group the configuration entries in the web interface into two groups: "blackWater" and "freshWater". Each group will have three entries: "analogInput", "movingAvg", and "SKOutput". Each "analogInput" entry will have one configurabe value: "Read delay"; each "movingAvg" entry will have two configurable values: "Number of samples" and "Multiplier"; and each "skPath" entry will have one configurable value: "SignalK Path".
 
 
