@@ -39,7 +39,7 @@ Some Sensors and Transports have parameters that can be configured "live", by ac
 "Device information" does not display any information at this time.
 "Configure device" is explained below.
 "Restart device" will restart the MCU.
-"Reset device" will erase all the network information and all the Sensor and Transport configuration, and the program. The MCU will be returned to the way it came from the factory.
+"Reset device" will erase all the network information and all the Sensor and Transport configuration, but not the program. The next time the MCU boots, all configurable values will be back at the defaults set in the program.
 
 Click on "Configure device" to bring up the /setup page, which will look something like this:
 
@@ -51,17 +51,19 @@ The other menu item(s) (in this example, only "blackWater") are there only if yo
 
 Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - the one for the DigitalInputCounter Sensor, the one for the Frequency Transport, and the one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
 
-As of this writing (March 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
+As of this writing (April 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
 
 ** SENSORS **
-- AnalogInput: Read delay (Number of milliseconds between each analogRead(A0))
+- ADS1x15: Read delay (Number of milliseconds between each read of the sensor)
+- AnalogInput: Read delay
+- BME280value, BMP280value, SHT31value: Read delay
 - DigitalInputValue: none
-- DigitalInputCounter: Read delay (The time, in milliseconds, between each read of the input)
+- DigitalInputCounter: Read delay
 - GPSInput: none
 - OneWireTemperature: OneWire address (the unique address of the specific sensor being used)
 
 ** TRANSFORMS **
-- AnalogVoltage: none
+- AnalogVoltage: Max voltage of the MCU, Multiplier, Offset
 - AngleCorrection: Constant offset (value to be added, in radians); Minimum angle value (pi, or 0)
 - ChangeFilter: Minimum delta (Minimum difference in change of value before forwarding); Maximum delta (maximum difference in change of value to allow forwarding); Max skips (maximum number of consecutive filtered values before one is allowed through)
 - CurveInterpolator: input, output (each pair is added to the table of samples)
@@ -72,9 +74,10 @@ As of this writing (March 2020), here are the ** possible ** configurable parame
 - Median: Sample size (number of samples to take before outputing a value)
 - MovingAverage: Number of samples in average; Multiplier
 - VoltageDivider: Voltage in; Resistance (ohms) of R1
+- VoltageMultiplier: Ohms values of R1 and R2
 - SKOutputNumber, SKOutputInt, SKOutputBool, SKOutputString: Signal K data path
 
-In every case of a configurable value, that value can be set in `main.cpp`, but by making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transport is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the sample size where you want it.
+In every case of a configurable value, that value can be set in `main.cpp` with a parameter to the constructor of the Sensor or Transport. By making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transport is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the sample size where you want it.
 
 Even though a Sensor or Transport has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
 ```
@@ -88,18 +91,18 @@ creates a Sensor with a 250 ms Read Delay that still can't be adjusted in real t
 
 But
 ```
-auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");
+auto* pAnalogInput = new AnalogInput(250, "/analogInput");
 ```
-creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/sensors/analogInput"`).
+creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/analogInput"`).
 
 Your configuration path parameter can be passed with a variable you create, like this:
 ```
-const char* sensor_config_path = "/sensors/analogInput";
+const char* sensor_config_path = "/analogInput";
 auto* pAnalogInput = new AnalogInput(250, sensor_config_path);
 ```
 or by putting the configuration path String directly into the parameter list of the constructor, like this:
 ```
-auto* pAnalogInput = new AnalogInput(250, "/sensors/analogInput");
+auto* pAnalogInput = new AnalogInput(250, "/analogInput");
 ```
 
 ### Naming Configuration Paths
