@@ -1,14 +1,19 @@
-SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP8266 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. It must be used with the PlatformIO IDE - it won't work with the Arduino IDE.
+SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP8266 or ESP32 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. It must be used with the PlatformIO IDE - it won't work with the Arduino IDE.
 
 As the end user, you create a single `main.cpp` file, most of which will be boilerplate - all the code necessary to connect to your network and your SignalK server. Then, with only a few lines of code, you create an instance of a sensor, process the data from the sensor, then send the final result to the Signal K server.
 
 The best way to learn how to use SensESP is by looking at a few examples. In the `/examples` folder, `rpm_counter.cpp` is a good one to start with, as it illustrates a simple implementation - reading the value of a sensor connected to a GPIO pin on the MCU, converting that value to hertz (the native unit of measurement for a tachometer in Signal K), then sending the value in hertz to the Signal K server.
 
+### Pin Numbers
+ESP8266 pin numbers are referred to in code like this: D1, D2, etc.
+ESP32 pin numbers are referred to in code as integers: 1, 2, etc.
+In each case, make sure you're using the correct number for the pin, by looking at a pin layout diagram for your particular MCU.
+
 ### Sensors
-A Sensor is an object that knows how to get data from an actual, physical sensor and pass it along to a Transport. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt.
+A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transport. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt.
 
 ### Transports
-A Transport is an object that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
+A Transport is a class that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
 ```
      auto* pSensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
      
@@ -29,14 +34,14 @@ pAnalogInput->connectTo(new AnalogVoltage()) ->
 ```
 In this example, there is still only one Sensor (AnalogInput), but several Transports, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
 
-You can also include multiple Sensors, each with at least one Transport, in the same program, such as combining both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
+You can also include multiple Sensors, each with at least one Transport, in the same program, such as including both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
 
 ### Configuration Paths
 Some Sensors and Transports have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` (the IP address of the MCU I'm currently using as my example) in a browser will bring up the following web page that's hosted by the MCU itself:
 
 ![image](https://user-images.githubusercontent.com/15186790/76421208-b52c6680-6379-11ea-9470-a4b01c984927.png)
 
-"Device information" does not display any information at this time.
+"Device information" displays some information about the MCU, the firmware, the wifi network, etc..
 "Configure device" is explained below.
 "Restart device" will restart the MCU.
 "Reset device" will erase all the network information and all the Sensor and Transport configuration, but not the program. The next time the MCU boots, all configurable values will be back at the defaults set in the program.
@@ -45,19 +50,19 @@ Click on "Configure device" to bring up the /setup page, which will look somethi
 
 ![image](https://user-images.githubusercontent.com/15186790/76452887-33076680-63a8-11ea-99d6-19ada7b53c64.png)
 
-The only menu item that will always be present is "system", which has two sub-menus: "networking" (which lets you see and edit your wifi SSID and password, and the MCU's hostname), and "sk", which displays some networking info, but can't yet be used for editing that info, although it looks like it can.
+The only menu item that will always be present is "system", which has two sub-menus: "networking" (which lets you see and edit your wifi SSID and password, and the MCU's hostname), and "sk", which displays some networking info, but can't yet be used for editing that info.
 
 The other menu item(s) (in this example, only "blackWater") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transports in `main.cpp`. Naming of these is important, and covered below.
 
-Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - the one for the DigitalInputCounter Sensor, the one for the Frequency Transport, and the one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
+Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - one for the DigitalInputCounter Sensor, one for the Frequency Transport, and one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
 
-As of this writing (April 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
+As of this writing (August 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
 
 ** SENSORS **
 - ADS1x15: Read delay (Number of milliseconds between each read of the sensor)
 - AnalogInput: Read delay
-- BME280value, BMP280value, SHT31value: Read delay
-- DigitalInputValue: none
+- BME280value, BMP280value, INA219value, MAX31856TC, SHT31value, UltrasonicSens: Read delay
+- DigitalInputValue, DigitalOutput: none
 - DigitalInputCounter: Read delay
 - GPSInput: none
 - OneWireTemperature: OneWire address (the unique address of the specific sensor being used)
@@ -73,11 +78,12 @@ As of this writing (April 2020), here are the ** possible ** configurable parame
 - Linear: Multiplier; Constant offset
 - Median: Sample size (number of samples to take before outputing a value)
 - MovingAverage: Number of samples in average; Multiplier
+- NumericThreshold: minValue, maxValue, inRange (the value to output when the input is between minValue and maxValue)
 - VoltageDivider: Voltage in; Resistance (ohms) of R1
 - VoltageMultiplier: Ohms values of R1 and R2
 - SKOutputNumber, SKOutputInt, SKOutputBool, SKOutputString: Signal K data path
 
-In every case of a configurable value, that value can be set in `main.cpp` with a parameter to the constructor of the Sensor or Transport. By making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transport is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the sample size where you want it.
+In every case of a configurable value, that value can be set in `main.cpp` with a parameter to the constructor of the Sensor or Transport. By making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transport is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the right sample size for your purposes.
 
 Even though a Sensor or Transport has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
 ```
