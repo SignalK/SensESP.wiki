@@ -102,7 +102,7 @@ At this point, the local master branch and the master branch on your fork of the
 Now you can start making code modifications.
 
 ### Miscellaneous Helpful Git Info
-Excellent article on how to updo things in git: [https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/]
+Excellent article on how to updo things in git: (https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/)
 
 [Git Cheat Sheet](https://rubygarage.org/blog/most-basic-git-commands-with-examples)
 
