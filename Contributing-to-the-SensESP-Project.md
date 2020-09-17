@@ -28,7 +28,7 @@ Unless you're an experienced git pro, please read [this article](https://akrabat
 
 DO NOT COPY THE CHANGED FILES INTO THE WORKING DIRECTORY YET! The next steps get the working directory ready for you to do that.
 
-3. Open terminal and go to the Git SensESP working directory.
+3. Open terminal and go to the Git SensESP working directory (for example, ~./Documents/GitHubProjects/SensESP).
 
 4. `git checkout master`
 
