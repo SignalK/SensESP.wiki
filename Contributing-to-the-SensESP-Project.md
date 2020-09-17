@@ -61,7 +61,7 @@ In the platformio.ini file of the SensESP Project, add this in the `lib_deps` se
    `file:///home/butch/Documents/GitHubProjects/SensESP` (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
 
 Comment out the existing line in that section that points to the SensESP GitHub repo:
-; https://github.com/SignalK/SensESP.git
+`;    https://github.com/SignalK/SensESP.git`
 
 That tells PlatformIO to pull all the files for the SensESP library from your Git "working directory" on your computer, rather than from the latest master on SignalK/SensESP. It pulls files from there whenever there is no `.pio` directory in the Project. Then PlatformIO uses (compiles from) the ones that it has placed under the newly-created `.pio` directory.
 
