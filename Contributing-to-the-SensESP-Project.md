@@ -105,6 +105,7 @@ Now you can start making code modifications.
 Excellent article on how to updo things in git: [https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/]
 
 [Git Cheat Sheet](https://rubygarage.org/blog/most-basic-git-commands-with-examples)
+
 -`git remote -v` shows the remotes that are set up - should be only "origin" (your online repo fork) and "upstream" (the main online repo).
 
 -`git status` shows what files will be included in the next commit, for whatever branch you currently have checked out
