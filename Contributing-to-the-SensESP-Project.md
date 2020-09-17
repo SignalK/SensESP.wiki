@@ -1,3 +1,4 @@
+## Table of Contents
 [ToC]
 
 ### Contributing Code to SensESP
