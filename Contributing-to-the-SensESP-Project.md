@@ -5,7 +5,7 @@ If you like SensESP and want to make it even better, please do! It's written in 
 
 - You MUST make a new Git `branch` for each PR. If you don't, your PR will be rejected. We have had too many issues with PR's including commits that shouldn't be there, because of modifications directly to the `master` branch. If you don't already have a Git process that works perfectly, and that includes making a new branch for each PR, then please follow the steps below exactly.
 
-- Normally, you should not need to modify `platformio.ini` for your PR. If you're adding code that requires a new Library, you might THINK you need to add it, but you don't. You might need to add it to `library.json`, but even that is unlikely. If you have questions, the best place to discuss SensESP is on [Slack](signalk-dev.slack.com), in the #sensors channel.
+- Normally, you should not need to modify `platformio.ini` for your PR. If you're adding code that requires a new Library, you might THINK you need to add it to `platformio.ini`, but you don't. You might need to add it to `library.json`, but even that is unlikely. If you have questions, the best place to discuss SensESP is on [Slack](signalk-dev.slack.com), in the #sensors channel.
 
 ### GitHub / Git / SensESP Overview (skip if you already know how Git / GitHub work)
 - Your Git SensESP "working directory" (the directory where Git will store all of its info, manage commits, etc.) is the directory where you clone your fork of SensESP into. For example: ~./Documents/GitHubProjects/SensESP
