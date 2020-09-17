@@ -105,12 +105,19 @@ Now you can start making code modifications.
 Excellent article on how to updo things in git: [https://github.blog/2015-06-08-how-to-undo-almost-anything-with-git/]
 
 [Git Cheat Sheet](https://rubygarage.org/blog/most-basic-git-commands-with-examples)
-`git remote -v` shows the remotes that are set up - should be only "origin" (your online repo fork) and "upstream" (the main online repo).
-`git status` shows what files will be included in the next commit, for whatever branch you currently have checked out
-`git branch` shows all branches, and uses an asterisk to show you which one is currently checked out
-`git checkout <branchName>` (makes branchName the current working branch
-If you forgot to include a particular file in the commit, and you haven't yet pushed the commit:
+-`git remote -v` shows the remotes that are set up - should be only "origin" (your online repo fork) and "upstream" (the main online repo).
+
+-`git status` shows what files will be included in the next commit, for whatever branch you currently have checked out
+
+-`git branch` shows all branches, and uses an asterisk to show you which one is currently checked out
+
+-`git checkout <branchName>` (makes branchName the current working branch
+
+-If you forgot to include a particular file in the commit, and you haven't yet pushed the commit:
 `git add file-i-forgot-to-add.html`
-`git commit --amend -m "Add the remaining file"`
-`git log --oneline` shows you the history of commits, including the ID of each commit. Needed if you need to revert a commit. Type the letter `q to exit the log.
-`git revert <commitID> -m "Revert <msg of the commit you're reverting>"`   will revert the commit with that commitID, and give it that revert msg.
+
+-`git commit --amend -m "Add the remaining file"`
+
+-`git log --oneline` shows you the history of commits, including the ID of each commit. Needed if you need to revert a commit. Type the letter `q to exit the log.
+
+-`git revert <commitID> -m "Revert <msg of the commit you're reverting>"`   will revert the commit with that commitID, and give it that revert msg.
