@@ -57,3 +57,27 @@ DO NOT COPY THE CHANGED FILES INTO THE WORKING DIRECTORY YET! The next steps get
 14. Go to YOUR_GITHUB_NAME/SensESP on GitHub and refresh the page. There will be a section near the top prompting you to create a new Pull Request. Start the process, review all the changes in all the files to make sure they're what you want (and ONLY what you want), then create the PR.
 
 ### Get PlatformIO Ready to Start Development
+In the platformio.ini file of the SensESP Project, add this in the `lib_deps` section:
+   file:///home/butch/Documents/GitHubProjects/SensESP (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
+
+Comment out the existing line in that section that points to the SensESP GitHub repo:
+; https://github.com/SignalK/SensESP.git
+
+That tells PlatformIO to pull all the files for the SensESP library from your Git "working directory" on your computer, rather than from the latest master on SignalK/SensESP. It pulls files from there whenever there is no `.pio` directory in the Project. Then PlatformIO uses (compiles from) the ones that it has placed under the newly-created `.pio` directory.
+
+So, to start a new round of work on SensESP code changes:
+1. Open terminal and go to the working directory (for example, ~./Documents/GitHubProjects/SensESP). 
+
+2. `git checkout master`
+
+3. `git pull --ff-only upstream master` will pull down all changes from the main SensESP repo on GitHub and merge them into the local Git working directory files.
+
+4. `git push origin master` will push changes in the local working directory files to "origin", which is your SensESP fork on GitHub.
+
+At this point, the local master branch and the master branch on your fork of the SensESP repo should be in sync with /SignalK/SensESP.
+
+5. Delete the "development directory" (for example, ~./Documents/PlatformIO/Projects/SensESP/.pio), so that the next Build will use all the new files from the repo.
+
+6. Build and run the project to make sure it works.
+
+Now you can start making code modifications.
