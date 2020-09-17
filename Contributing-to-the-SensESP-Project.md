@@ -20,7 +20,11 @@ If you like SensESP and want to make it even better, please do! It's written in 
 
 ### Creating a Pull Request for SensESP
 
-Unless you're an experienced git pro, please read [this article](https://akrabat.com/the-beginners-guide-to-contributing-to-a-github-project/) about how to start contributing to a GitHub project before you do anything else. It's a short read, and contains an excellent description of many of the steps below. In fact, some of the steps below say "(See article)", meaning you should see this article for details on doing that step.
+Unless you're an experienced git pro, please read [this article](https://akrabat.com/the-beginners-guide-to-contributing-to-a-github-project/) about how to start contributing to a GitHub project before you do anything else. It's a short read, and contains an excellent description of many of the steps below. 
+
+After you've read the article, then complete steps 1 and 2 in the article, to create your fork of SensESP, and your local clone of that fork on your computer.
+
+Then:
 
 1. Get PlatformIO ready to start development work (see below).
 
@@ -76,6 +80,11 @@ After the PR has been approved and merged, delete the branch, with the [Delete b
 THEN, do all the numbered steps in "Get PlatformIO Ready to Start Development", below.
 
 ### Get PlatformIO Ready to Start Development
+
+After you've read the article [referenced above](https://akrabat.com/the-beginners-guide-to-contributing-to-a-github-project/), complete steps 1 and 2 in the article, to create your fork of SensESP, and your local clone of that fork on your computer.
+
+After you've done that, and you have SensESP compiling in PlatformIO on your computer, do the following:
+
 In the platformio.ini file of the SensESP Project, add this in the `lib_deps` section:
    `file:///home/butch/Documents/GitHubProjects/SensESP` (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
 
