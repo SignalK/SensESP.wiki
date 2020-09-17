@@ -58,7 +58,7 @@ DO NOT COPY THE CHANGED FILES INTO THE WORKING DIRECTORY YET! The next steps get
 
 ### Get PlatformIO Ready to Start Development
 In the platformio.ini file of the SensESP Project, add this in the `lib_deps` section:
-   file:///home/butch/Documents/GitHubProjects/SensESP (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
+   `file:///home/butch/Documents/GitHubProjects/SensESP` (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
 
 Comment out the existing line in that section that points to the SensESP GitHub repo:
 ; https://github.com/SignalK/SensESP.git
