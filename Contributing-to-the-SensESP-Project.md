@@ -70,6 +70,11 @@ Do these steps in the above section:
 13.
 Got to Signalk/SensESP (the main repo) on GitHub and bring up the PR. At the bottom of all the activity, you should see your most recent commit message. If you don't, something didn't work right.
 
+### After Your PR Has Been Merged to the Main SensESP Repo
+After the PR has been approved and merged, delete the branch, with the [Delete branch] button near the bottom of the PR (it appears after the PR has been merged). That will delete it from upstream and origin. Then do "git branch -d branchName" to delete it locally. 
+
+THEN, do all the numbered steps in "Get PlatformIO Ready to Start Development", below.
+
 ### Get PlatformIO Ready to Start Development
 In the platformio.ini file of the SensESP Project, add this in the `lib_deps` section:
    `file:///home/butch/Documents/GitHubProjects/SensESP` (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
