@@ -19,7 +19,7 @@ DO NOT COPY THE CHANGED FILES INTO THE WORKING DIRECTORY YET! The next steps get
 4. "git pull upstream master" will pull down all changes from the main SensESP repo on GitHub and merge them into the local working directory files.
    UPDATE: "git pull --ff-only upstream master"
 5. "git push origin master" will push changes in the local working directory files to "origin", which is my SensESP fork on GitHub.
-    user: ba58smith, pw: life with fran with numbers
+    
 6. "git checkout <branchName>" OR if you are creating a new 
     branch: "git checkout -b <newBranchName>".
     UPDATED: "git checkout -b <newBranchName> upstream/master"
