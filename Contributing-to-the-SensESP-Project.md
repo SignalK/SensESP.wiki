@@ -1,6 +1,3 @@
-## Table of Contents
-[ToC]
-
 ### Contributing Code to SensESP
 If you like SensESP and want to make it even better, please do! It's written in C++ and uses some JSON. There are always some active Issues that you could tackle here on the GitHub page, or feel free to write the interface for a new Sensor, or create a new Transport - there are lots of great examples of these two things. But if you're going to contribute, your Pull Requests MUST be "clean":
 
