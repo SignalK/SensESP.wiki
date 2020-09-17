@@ -56,6 +56,20 @@ DO NOT COPY THE CHANGED FILES INTO THE WORKING DIRECTORY YET! The next steps get
 
 14. Go to YOUR_GITHUB_NAME/SensESP on GitHub and refresh the page. There will be a section near the top prompting you to create a new Pull Request. Start the process, review all the changes in all the files to make sure they're what you want (and ONLY what you want), then create the PR.
 
+### Update an Existing Pull Request Before it is Merged
+To Update a PR with changes before merging the PR:
+Do these steps in the above section:
+2.
+3. 
+`git checkout branchName` - for the branch you created for this PR
+`git status` to see the current status of branchName - should say `nothing to commit, working directory clean`
+8.
+9.
+10.
+12.
+13.
+Got to Signalk/SensESP (the main repo) on GitHub and bring up the PR. At the bottom of all the activity, you should see your most recent commit message. If you don't, something didn't work right.
+
 ### Get PlatformIO Ready to Start Development
 In the platformio.ini file of the SensESP Project, add this in the `lib_deps` section:
    `file:///home/butch/Documents/GitHubProjects/SensESP` (obviously this will be different on your computer - be sure to start with THREE forward slashes, not two)
