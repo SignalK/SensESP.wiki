@@ -15,22 +15,23 @@ A "Sensor" in SensESP is a class that knows how to get data from an actual, phys
 ### Transports
 A Transport is a class that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
 ```
-     auto* pSensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
-     
-     pSensor->connectTo(new Frequency(multiplier, config_path_calibrate))
-            ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));
+auto* sensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
+
+sensor
+    ->connectTo(new Frequency(multiplier, config_path_calibrate))
+    ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));
 ```
 The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transport of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transport whose purpose is to send a value to the Signal K server.
 
 A much more complex example is `temperature_sender.cpp`, where the meat of the program is this:
 ```
-auto* pAnalogInput = new AnalogInput();
+auto* analog_input = new AnalogInput();
 
-pAnalogInput->connectTo(new AnalogVoltage()) -> 
-              connectTo(new VoltageDividerR2(R1, Vin, "/gen/temp/sender")) -> 
-              connectTo(new TemperatureInterpreter("/gen/temp/curve")) -> 
-              connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate")) -> 
-              connectTo(new SKOutputNumber(sk_path, "/gen/temp/sk"));
+analog_input->connectTo(new AnalogVoltage())
+    ->connectTo(new VoltageDividerR2(R1, Vin, "/gen/temp/sender"))
+    ->connectTo(new TemperatureInterpreter("/gen/temp/curve"))
+    ->connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate"))
+    ->connectTo(new SKOutputNumber(sk_path, "/gen/temp/sk"));
 ```
 In this example, there is still only one Sensor (AnalogInput), but several Transports, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
 
@@ -76,7 +77,7 @@ As of this writing (August 2020), here are the ** possible ** configurable param
 - Frequency: Multiplier
 - Integrator: Multiplier
 - Linear: Multiplier; Constant offset
-- Median: Sample size (number of samples to take before outputing a value)
+- Median: Sample size (number of samples to take before outputting a value)
 - MovingAverage: Number of samples in average; Multiplier
 - NumericThreshold: minValue, maxValue, inRange (the value to output when the input is between minValue and maxValue)
 - VoltageDivider: Voltage in; Resistance (ohms) of R1
@@ -87,28 +88,28 @@ In every case of a configurable value, that value can be set in `main.cpp` with 
 
 Even though a Sensor or Transport has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
 ```
-auto* pAnalogInput = new AnalogInput();
+auto* analog_input = new AnalogInput();
 ```
 creates an AnalogInput Sensor whose Read Delay will be the default 200 ms, and which can't be configured. 
 ```
-auto* pAnalogInput = new AnalogInput(250);
+auto* analog_input = new AnalogInput(250);
 ```
 creates a Sensor with a 250 ms Read Delay that still can't be adjusted in real time, because of the lack of a config_path parameter.
 
 But
 ```
-auto* pAnalogInput = new AnalogInput(250, "/analogInput");
+auto* analog_input = new AnalogInput(250, "/analogInput");
 ```
 creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/analogInput"`).
 
 Your configuration path parameter can be passed with a variable you create, like this:
 ```
 const char* sensor_config_path = "/analogInput";
-auto* pAnalogInput = new AnalogInput(250, sensor_config_path);
+auto* analog_input = new AnalogInput(250, sensor_config_path);
 ```
 or by putting the configuration path String directly into the parameter list of the constructor, like this:
 ```
-auto* pAnalogInput = new AnalogInput(250, "/analogInput");
+auto* analog_input = new AnalogInput(250, "/analogInput");
 ```
 
 ### Naming Configuration Paths
@@ -124,6 +125,6 @@ Two Sensors (one for black water and one for fresh water), each using a Moving A
 - "/freshWater/movingAvg" (for the fresh water MovingAverage() constructor)
 - "/freshWater/skPath" (for the fresh water SKOutputNumber() constructor)
 
-This will group the configuration entries in the web interface into two groups: "blackWater" and "freshWater". Each group will have three entries: "analogInput", "movingAvg", and "SKOutput". Each "analogInput" entry will have one configurabe value: "Read delay"; each "movingAvg" entry will have two configurable values: "Number of samples" and "Multiplier"; and each "skPath" entry will have one configurable value: "SignalK Path".
+This will group the configuration entries in the web interface into two groups: "blackWater" and "freshWater". Each group will have three entries: "analogInput", "movingAvg", and "SKOutput". Each "analogInput" entry will have one configurable value: "Read delay"; each "movingAvg" entry will have two configurable values: "Number of samples" and "Multiplier"; and each "skPath" entry will have one configurable value: "SignalK Path".
 
 
