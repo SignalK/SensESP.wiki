@@ -66,7 +66,7 @@ Some more detailed instructions follow.
 
 9. `git status` will show what files have changed in the working directory for newBranchName (but they're just there - not committed yet).
 
-10. `git add <changed_file>` will "stage" one changed file. Do NOT attempt to stage or commit all changed or new files because that WILL result in your commits containing files that shouldn't be there.
+10. `git add <changed_file>` will "stage" one changed file. Do NOT attempt to stage or commit all changed or new files because that WILL result in your commits containing files that shouldn't be there. Do this (`git add <changed_file>`) for each of the files you want to include in this commit. For example, if you are creating a new Transform, you will probably have two new files: `newTransform.h` and `newTransform.cpp`. Do `git add` for each of them, so that both of them, but ONLY them, will be included in this commit.
 
 11. `git status` again shows all the files in the staging area (ready to be committed) for newBranchName.
 
