@@ -12,7 +12,7 @@ ESP32 pin numbers are referred to in code as integers: 1, 2, etc.
 In each case, make sure you're using the correct number for the pin, by looking at a pin layout diagram for your particular MCU.
 
 ### Sensors
-A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transport. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt.
+A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transport. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. The combination of a BME280 Sensor (the software) and a BME280value Sensor (also software) knows how to read the temperature, humidity, and pressure from a phyical Adafruit BME280 sensor.
 
 ### Transports
 A Transport is a class that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
