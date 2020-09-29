@@ -10,7 +10,7 @@ If you like SensESP and want to make it even better, please do! It's written in 
 
 - If you reformat existing code, do that always in separate commits. It's very difficult to review PRs that mix functional changes and code reformatting in the same commits.
 
-- For your own benefit, it is recommended that you create a new Git branch for each PR. It doesn't necessarily change the end result, but it's very likely that you're requested to do some changes in the PR, and if you're working out of your master branch, you might end up in a world of pain. Hence, make make a unique branch for each PR. If you don't already have a Git process that works perfectly, and that includes making a new branch for each PR, then please follow the steps below exactly.
+- For your own benefit, it is recommended that you create a new Git branch for each PR. It doesn't necessarily change the end result, but it's very likely that you'll be asked to make some changes in the PR, and if you're working out of your master branch, you might end up in a world of pain. Hence, make a unique branch for each PR. If you don't already have a Git process that works perfectly, and that includes making a new branch for each PR, then please follow the steps below exactly.
 
 - Do not commit PRs with internal merge commits. The information that you've merged changes from upstream at some point benefit no-one, probably not even you. You can avoid those merge commits by doing a `git pull --rebase` (or `git fetch` followed by `git rebase`, but that's more intricate) during your own work.
 
