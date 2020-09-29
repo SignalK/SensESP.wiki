@@ -21,8 +21,8 @@ If you like SensESP and want to make it even better, please do! It's written in 
 - Your Git SensESP "working directory" (the directory where Git will store all of its info, manage commits, etc.) is the directory where you clone your fork of SensESP into. For example: ~/Documents/GitHubProjects/SensESP
 
 - You will have two Git remotes:
-  `origin` is your GitHub page for your fork of SensESP: https://github.com/YOUR_GITHUB_NAME/SensESP.git
-  `upstream` is the main SensESP page: https://github.com/SignalK/SensESP.git
+  `origin` is your GitHub page for your fork of SensESP: https://github.com/YOUR_GITHUB_NAME/SensESP.git.
+  `upstream` is the main SensESP page: https://github.com/SignalK/SensESP.git.
 
 - You do all of your updating of files (code changes you make) to your "development directory" on your local computer, then copy them to your Git "working directory". From there, the changes become "commits", and are sent up to "origin". Because "origin" is a fork of the main SensESP repo (called "upstream"), you then use GitHub to make a Pull Request from "origin" to "upstream" (from your GitHub repo of the SensESP fork, to the main SensESP repo).
 
