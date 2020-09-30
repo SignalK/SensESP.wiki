@@ -12,7 +12,7 @@ If you like SensESP and want to make it even better, please do! It's written in 
 
 - For your own benefit, it is recommended that you create a new Git branch for each PR. It doesn't necessarily change the end result, but it's very likely that you'll be asked to make some changes in the PR, and if you're working out of your master branch, you might end up in a world of pain. Hence, make a unique branch for each PR. If you don't already have a Git process that works perfectly, and that includes making a new branch for each PR, then please follow the steps below exactly.
 
-- Do not commit PRs with internal merge commits. The information that you've merged changes from upstream at some point benefit no-one, probably not even you. You can avoid those merge commits by doing a `git pull --rebase` (or `git fetch` followed by `git rebase`, but that's more intricate) during your own work.
+- Do not commit PRs with internal merge commits. The information that you've merged changes from upstream at some point benefit no-one, probably not even you. You can avoid those merge commits by doing a `git pull --rebase upstream master` (or `git fetch` followed by `git rebase`, but that's more intricate) during your own work.
 
 - Normally, you should not need to modify `platformio.ini` for your PR. However, if you're adding code that requires a new library dependency, add the dependency both to `library.json` and `platformio.ini`. If you have questions, the best place to discuss SensESP is on [Slack](https://signalk-dev.slack.com), in the `#sensors` channel.
 
@@ -60,7 +60,7 @@ Some more detailed instructions follow.
 
 4. `git checkout master`
 
-5. `git pull --rebase upstream` will pull down all changes from the main SensESP repo on GitHub and add them on your local Git repository. If you have made local changes in `master` (which you shouldn't have!), the upstream commits are inserted below your own ones. If same files have been modified locally and in the upstream, you may get a conflict. In that case google for "resolve git merge conflicts".
+5. `git pull --rebase upstream master` will pull down all changes from the main SensESP repo on GitHub and add them on your local Git repository. If you have made local changes in `master` (which you shouldn't have!), the upstream commits are inserted below your own ones. If same files have been modified locally and in the upstream, you may get a conflict. In that case google for "resolve git merge conflicts".
 
 6. `git checkout -b <newBranchName>` creates a new Git branch for all the changes in this PR, and checks it out.
 
