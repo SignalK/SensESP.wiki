@@ -21,6 +21,12 @@ All of the serious work of a SensESP program happens within an object called the
               ->set_led_blinker(true, 1000, 2500, 4000);
               ->get_app(); 
 ```
+You can use as many of the "set" options as you want, and either comment out, or just not use, any of the others. For example, you may want to specify the "standard sensors" you want to see in Signal K (see below) and the wifi credentials, like this:
+```
+sensesp_app = builder.set_standard_sensors(UPTIME)
+              ->set_wifi("boatWifi", "ahoyMatie!")
+              ->get_app(); 
+```
 
 
 ### Pin Numbers
