@@ -6,6 +6,23 @@ The best way to learn how to use SensESP is by looking at a few examples. In the
 
 Note, however, that if you're interested in just using SensESP in a new project, you should NOT begin modifying files in a cloned or downloaded SensESP directory tree. Instead, follow the instructions above.
 
+### The "Builder"
+All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program parameters directly in main.cpp by using the C++ "builder pattern". Now, although the old way still works, you have the option to do something like this, which you'll see in some of the example files:
+```
+   // Create a builder object
+  SensESPAppBuilder builder;
+
+  // Set whatever options you want, then create the global SensESPApp() object.
+  sensesp_app = builder.set_standard_sensors(UPTIME)
+              ->set_hostname("SensESPtest")
+              //->set_sk_server("10.10.10.1", 3000)
+              ->set_wifi("boatWifi", "ahoyMatie!")
+              ->set_led_pin(13);
+              ->set_led_blinker(true, 1000, 2500, 4000);
+              ->get_app(); 
+```
+
+
 ### Pin Numbers
 ESP8266 pin numbers are referred to in code like this: D1, D2, etc.
 ESP32 pin numbers are referred to in code as integers: 1, 2, etc.
