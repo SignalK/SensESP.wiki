@@ -27,6 +27,12 @@ sensesp_app = builder.set_standard_sensors(UPTIME)
               ->set_wifi("boatWifi", "ahoyMatie!")
               ->get_app(); 
 ```
+Here are all of the builder's "set" options, explained (code is in [sensesp_app_builder.h](https://github.com/SignalK/SensESP/blob/master/src/sensesp_app_builder.h)):
+- `set_wifi(String ssid, String password)` - sets the SSID and password of the wifi network you want the MCU to connect to. If you don't use `set_wifi`, SensESP will create a wifi access point called "Configure Sensesp" for you to configure your wifi credentials. Unless your wifi SSID and/or password is expected to change, it's easier to hard-code it with `set_wifi`.
+
+- `set_sk_server(String address, uint16_t port)` - sets the IP address and port on which your Signal K Server can be found. See above for example usage. If you don't use `set_sk_server`, SensESP will attempt to use mDNS to locate the server, but there have been some issues with this working 100% reliably, which is why this option was added.
+
+- `set_standard_sensors(StandardSensors sensors = ALL)` - the "standard sensors" aren't really sensors. They're data about the MCU that can be gathered by SensESP and sent to Signal K in a way that makes them look like the data from a "real" sensor. In part, this was done to give you some data to see from SensESP as soon as you get it running on your MCU, to see that it's all working. But some of the data could be useful to see in Signal K, such as UPTIME (to give you a quick way to know that a particular MCU is still connected and sending data). Here are the options - as of this writing, you may choose only one of them:
 
 
 ### Pin Numbers
