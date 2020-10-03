@@ -32,21 +32,24 @@ Here are all of the builder's "set" options, explained (code is in [sensesp_app_
 
 - `set_sk_server(String address, uint16_t port)` - sets the IP address and port on which your Signal K Server can be found. See above for example usage. If you don't use `set_sk_server`, SensESP will attempt to use mDNS to locate the server, but there have been some issues with this working 100% reliably, which is why this option was added.
 
-- `set_standard_sensors(StandardSensors sensors = ALL)` - the "standard sensors" aren't really sensors. They're data about the MCU that can be gathered by SensESP and sent to Signal K in a way that makes them look like the data from a "real" sensor. In part, this was done to give you some data to see from SensESP as soon as you get it running on your MCU, to see that it's all working. But some of the data could be useful to see in Signal K, such as UPTIME (to give you a quick way to know that a particular MCU is still connected and sending data). Here are the options - as of this writing, you may choose only one of them. (If you don't use `set_standard_sensors`, you will get all of them.)
-
--- UPTIME - number of seconds that the MCU has been running since last restart
--- FREQUENCY - clock speed of the MCU's microprocessor
--- FREE_MEMORY - remaining free memory on the MCU
--- IP_ADDRESS - IP address of the MCU on the network
--- WIFI_SIGNAL - wifi signal strength
--- ALL - all of the above - this is the default
--- NONE - none of the above
+- `set_standard_sensors(StandardSensors sensors = ALL)` - see below.
 
 - `set_led_pin(int led_pin)` - sets the pin that will be used by `led_blinker` to indicate the network status. For an ESP8266, this will default to the LED_BUILTIN pin on the MCU. ESP32's don't have an LED_BUILTIN defined - consult the documentation for your particular ESP32 to see if there's an LED pin you can use.
 
 - `set_led_blinker(bool enabled, int websocket_connected, int wifi_connected, int offline)` - sets the time, in miliseconds, that each of the three "network status" indicators flash on and off. In the first example above, the LED will flash on and off every 1 second to indicate "websocket connected"; every 2.5 seconds for "wifi connected", and every 4 seconds for "offline". If you don't use `set_led_blinker`, the defaults are 200, 1000, and 5000 ms, respectively.
 
 - `set_hostname(String hostname)` - sets the name of the ESP Device, to appear in various places in Signal K. If you don't use `set_hostname`, it will default to "SensESP". If you do use `set_hostname`, it will be hard-coded, and not editable in the Configuration UI.
+
+### Standard Sensors
+The "standard sensors" aren't really sensors. They're data about the MCU that can be gathered by SensESP and sent to Signal K in a way that makes them look like the data from a "real" sensor. In part, this was done to give you some data to see from SensESP as soon as you get it running on your MCU, to see that it's all working. But some of the data could be useful to see in Signal K, such as UPTIME (to give you a quick way to know that a particular MCU is still connected and sending data). Here are the options - as of this writing, you may choose only one of them. (If you don't use `set_standard_sensors`, you will get all of them.)
+
+- UPTIME - number of seconds that the MCU has been running since last restart
+- FREQUENCY - clock speed of the MCU's microprocessor
+- FREE_MEMORY - remaining free memory on the MCU
+- IP_ADDRESS - IP address of the MCU on the network
+- WIFI_SIGNAL - wifi signal strength
+- ALL - all of the above - this is the default
+- NONE - none of the above
 
 ### Pin Numbers
 ESP8266 pin numbers are referred to in code like this: D1, D2, etc.
