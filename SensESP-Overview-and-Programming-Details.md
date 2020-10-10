@@ -6,8 +6,24 @@ The best way to learn how to use SensESP is by looking at a few examples. In the
 
 Note, however, that if you're interested in just using SensESP in a new project, you should NOT begin modifying files in a cloned or downloaded SensESP directory tree. Instead, follow the instructions above.
 
-### The "Builder"
-All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program parameters directly in main.cpp by using the C++ "builder pattern". Now, although the old way still works, you have the option to do something like this, which you'll see in some of the example files:
+### Hard-coding Certain Program Attributes
+All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program parameters directly in main.cpp by using one of two different approaches: with the SensESPApp constructor, or using the C++ "builder pattern". Now, although the old way still works, you have the option to either of these approaches, which you'll see in some of the example files.
+```
+// Create the SensESPApp with some hard-coded parameters
+sensesp_app = new SensESPApp("sensesp-illum-example", "My WiFi SSID",
+                               "my_wifi_password", "skdev.lan", 80, NONE);```
+
+The parameters to the constructor, including their default values, are:
+
+```SensESPApp(String hostname = "SensESP", String ssid = "",
+             String wifi_password = "", String sk_server_address = "",
+             uint16_t sk_server_port = 0, StandardSensors sensors = ALL,
+             int led_pin = LED_PIN, bool enable_led = ENABLE_LED,
+             int led_ws_connected = 200, int led_wifi_connected = 1000,
+             int led_offline = 2000);```
+
+See below for a description of each of them.
+
 ```
    // Create a builder object
   SensESPAppBuilder builder;
