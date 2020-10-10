@@ -11,16 +11,19 @@ All of the serious work of a SensESP program happens within an object called the
 ```
 // Create the SensESPApp with some hard-coded parameters
 sensesp_app = new SensESPApp("sensesp-illum-example", "My WiFi SSID",
-                               "my_wifi_password", "skdev.lan", 80, NONE);```
+                               "my_wifi_password", "skdev.lan", 80, NONE);
+```
 
 The parameters to the constructor, including their default values, are:
 
-```SensESPApp(String hostname = "SensESP", String ssid = "",
+```
+SensESPApp(String hostname = "SensESP", String ssid = "",
              String wifi_password = "", String sk_server_address = "",
              uint16_t sk_server_port = 0, StandardSensors sensors = ALL,
              int led_pin = LED_PIN, bool enable_led = ENABLE_LED,
              int led_ws_connected = 200, int led_wifi_connected = 1000,
-             int led_offline = 2000);```
+             int led_offline = 2000);
+```
 
 See below for a description of each of them.
 
