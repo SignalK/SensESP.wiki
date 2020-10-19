@@ -11,7 +11,7 @@ board = your_MCU
 framework = arduino
 ```
 
-Compare this with the contents of `SensESP/examples/platformio.ini`. (If your MCU is an ESP8266, compare to the `[env:d1_mini]` section. If your MCU is an ESP32, compare to the `[env:esp32dev]` section.) Make any changes to the automatically-generated `platformio.ini` to make it the same as the one in `SensESP/examples/platformio.ini`. For example, the `SensESP/examples/platformio.ini` has a section for the D1 Mini that looks like this:
+Compare this with the contents of `SensESP/examples/platformio.ini`. (If your MCU is an ESP8266, compare to the `[env:d1_mini]` section. If your MCU is an ESP32, compare to the `[env:esp32dev]` section.) Make any changes to the automatically-generated `platformio.ini` to make it similar to the one in `SensESP/examples/platformio.ini`. For example, the `SensESP/examples/platformio.ini` has a section for the D1 Mini that looks like this:
 ```
 [env:d1_mini]
 extends = espressif8266_base
