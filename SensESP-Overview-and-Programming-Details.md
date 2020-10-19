@@ -4,10 +4,12 @@ As the end user, you create a new project in PlatformIO and then modify its `pla
 
 The `platformio.ini` file that's automatically generated for your new project will contain:
 
+```
 [env:your_env]
 platform = your_platform
 board = your_MCU
 framework = arduino
+```
 
 Compare this with the contents of `SensESP/examples/platformio.ini`. (If your MCU is an ESP8266, compare to the `[env:d1_mini]` section. If your MCU is an ESP32, compare to the `[env:esp32dev]` section.) Make any changes to the automatically-generated `platformio.ini` to make it the same as the one in `SensESP/examples/platformio.ini`. For example, the `SensESP/examples/platformio.ini` has a section for the D1 Mini that looks like this:
 ```
