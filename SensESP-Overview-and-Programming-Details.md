@@ -110,10 +110,10 @@ ESP32 pin numbers are referred to in code as integers: 1, 2, etc.
 In each case, make sure you're using the correct number for the pin, by looking at a pin layout diagram for your particular MCU.
 
 ### Sensors
-A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transport. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. The combination of a BME280 Sensor (the software) and a BME280value Sensor (also software) knows how to read the temperature, humidity, and pressure from a phyical Adafruit BME280 sensor.
+A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transform. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. The combination of a BME280 Sensor (the software) and a BME280value Sensor (also software) knows how to read the temperature, humidity, and pressure from a phyical Adafruit BME280 sensor.
 
-### Transports
-A Transport is a class that takes a value as input (from a Sensor, or from another Transport), does something with that value, then outputs the new value, either to another Transport, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
+### Transforms
+A Transform is a class that takes a value as input (from a Sensor, or from another Transform), does something with that value (transforms it), then outputs the new value, either to another Transform, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
 ```
 auto* sensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
 
@@ -121,7 +121,7 @@ sensor
     ->connectTo(new Frequency(multiplier, config_path_calibrate))
     ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));
 ```
-The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transport of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transport whose purpose is to send a value to the Signal K server.
+The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transform of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transform whose purpose is to send a value to the Signal K server.
 
 A much more complex example is `temperature_sender.cpp`, where the meat of the program is this:
 ```
@@ -133,19 +133,19 @@ analog_input->connectTo(new AnalogVoltage())
     ->connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate"))
     ->connectTo(new SKOutputNumber(sk_path, "/gen/temp/sk"));
 ```
-In this example, there is still only one Sensor (AnalogInput), but several Transports, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
+In this example, there is still only one Sensor (AnalogInput), but several Transform, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
 
-You can also include multiple Sensors, each with at least one Transport, in the same program, such as including both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
+You can also include multiple Sensors, each with at least one Transform, in the same program, such as including both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
 
 ### Configuration Paths
-Some Sensors and Transports have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` (the IP address of the MCU I'm currently using as my example) in a browser will bring up the following web page that's hosted by the MCU itself:
+Some Sensors and Transform have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` (the IP address of the MCU I'm currently using as my example) in a browser will bring up the following web page that's hosted by the MCU itself:
 
 ![image](https://user-images.githubusercontent.com/15186790/76421208-b52c6680-6379-11ea-9470-a4b01c984927.png)
 
 "Device information" displays some information about the MCU, the firmware, the wifi network, etc..
 "Configure device" is explained below.
 "Restart device" will restart the MCU.
-"Reset device" will erase all the network information and all the Sensor and Transport configuration, but not the program. The next time the MCU boots, all configurable values will be back at the defaults set in the program.
+"Reset device" will erase all the network information and all the Sensor and Transform configuration, but not the program. The next time the MCU boots, all configurable values will be back at the defaults set in the program.
 
 Click on "Configure device" to bring up the /setup page, which will look something like this:
 
@@ -153,11 +153,11 @@ Click on "Configure device" to bring up the /setup page, which will look somethi
 
 The only menu item that will always be present is "system", which has two sub-menus: "networking" (which lets you see and edit your wifi SSID and password, and the MCU's hostname), and "sk", which displays some networking info, but can't yet be used for editing that info.
 
-The other menu item(s) (in this example, only "blackWater") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transports in `main.cpp`. Naming of these is important, and covered below.
+The other menu item(s) (in this example, only "blackWater") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transforms in `main.cpp`. Naming of these is important, and covered below.
 
-Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - one for the DigitalInputCounter Sensor, one for the Frequency Transport, and one for the SKOutputNumber Transport. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transports.
+Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - one for the DigitalInputCounter Sensor, one for the Frequency Transform, and one for the SKOutputNumber Transform. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transforms.
 
-As of this writing (August 2020), here are the ** possible ** configurable parameters for each Sensor and Transport:
+As of this writing (August 2020), here are the ** possible ** configurable parameters for each Sensor and Transform:
 
 ** SENSORS **
 - ADS1x15: Read delay (Number of milliseconds between each read of the sensor)
@@ -184,9 +184,9 @@ As of this writing (August 2020), here are the ** possible ** configurable param
 - VoltageMultiplier: Ohms values of R1 and R2
 - SKOutputNumber, SKOutputInt, SKOutputBool, SKOutputString: Signal K data path
 
-In every case of a configurable value, that value can be set in `main.cpp` with a parameter to the constructor of the Sensor or Transport. By making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transport is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the right sample size for your purposes.
+In every case of a configurable value, that value can be set in `main.cpp` with a parameter to the constructor of the Sensor or Transform. By making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transform is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the right sample size for your purposes.
 
-Even though a Sensor or Transport has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
+Even though a Sensor or Transform has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
 ```
 auto* analog_input = new AnalogInput();
 ```
@@ -213,11 +213,11 @@ auto* analog_input = new AnalogInput(250, "/analogInput");
 ```
 
 ### Naming Configuration Paths
-The naming of the paths is important, especially when you have multiple Sensors and / or multiple Transports in your `main.cpp`, so to be safe, please follow these guidelines:
+The naming of the paths is important, especially when you have multiple Sensors and / or multiple Transforms in your `main.cpp`, so to be safe, please follow these guidelines:
 - Every configuration path name MUST begin with a forward slash.
-- Use two levels in your names, so that they look like `"/firstLevel/secondLevel"`, with the first level being a word that groups entries together in a logical manner, and the second level referring to the specific Sensor or Transport that the configuration path relates to. For example:
+- Use two levels in your names, so that they look like `"/firstLevel/secondLevel"`, with the first level being a word that groups entries together in a logical manner, and the second level referring to the specific Sensor or Transform that the configuration path relates to. For example:
 
-Two Sensors (one for black water and one for fresh water), each using a Moving Average Transport and outputting to the Signal K Server with SKOutputNumber:
+Two Sensors (one for black water and one for fresh water), each using a Moving Average Transform and outputting to the Signal K Server with SKOutputNumber:
 - "/blackWater/analogInput" (for the blackwater AnalogInput() constructor in `main.cpp`)
 - "/blackWater/movingAvg" (for the blackwater MovingAverage() constructor in `main.cpp`)
 - "/blackWater/skPath" (for the blackwater SKOutputNumber() constructor in `main.cpp`)
