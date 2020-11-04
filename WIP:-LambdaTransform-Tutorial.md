@@ -19,7 +19,7 @@ int bool_to_int_function = [](bool input) ->int {
        return 1;
      }
      else {
-       return -1
+       return -1;
      }
 };
 ```
