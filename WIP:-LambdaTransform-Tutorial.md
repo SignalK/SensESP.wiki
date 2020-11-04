@@ -9,3 +9,15 @@ If you're already familiar with lambda expressions, and/or if you're a relativel
 If this is all new to you, let's get started!
 
 ## Example #1: The Simplest LambdaTransform Ever
+This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters. It will take a `bool` as input and transform it to an `int`: `true` will be transformed into 1, and `false` will be transformed into -1. It could be used to allow the use of a particular gauge in Instrument Panel - one that knows how to display an `int`, but doesn't know how to display a `bool`.
+
+First, we have to write the function that's going to do the work of this Transform.
+
+auto bool_to_int_function = [](bool input) ->int {
+    if input == true {
+      return 1;
+    }
+    else {
+      return -1
+    }
+  };
