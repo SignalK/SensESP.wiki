@@ -13,6 +13,7 @@ This example will introduce all the parts of the LambdaTransform, but will use t
 
 First, we have to write the function that's going to do the work of this Transform.
 
+```
 auto bool_to_int_function = [](bool input) ->int {
     if input == true {
       return 1;
@@ -21,3 +22,4 @@ auto bool_to_int_function = [](bool input) ->int {
       return -1
     }
   };
+```
