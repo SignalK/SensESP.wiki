@@ -9,12 +9,12 @@ If you're already familiar with lambda expressions, and/or if you're a relativel
 If this is all new to you, let's get started!
 
 ## Example #1: The Simplest LambdaTransform Ever
-This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters. It will take a `bool` as input and transform it to an `int`: `true` will be transformed into 1, and `false` will be transformed into -1. It could be used to allow the use of a particular gauge in Instrument Panel - one that knows how to display an `int`, but doesn't know how to display a `bool`.
+This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters. It will take a `bool` as input and transform it to an `int`: `true` will be transformed into 1, and `false` will be transformed into -1. 
 
-First, we have to write the function that's going to do the work of this Transform.
+First, let's write the function that's going to do the work of this Transform, and describe the lambda expression syntax in the process.
 
 ```
-auto bool_to_int_function = [](bool input) ->int {
+int bool_to_int_function = [](bool input) ->int {
      if input == true {
        return 1;
      }
@@ -32,6 +32,35 @@ which is the format used by the LambdaTransform. Look at the code above:
 - the Parameter List has one parameter: a `bool` called `input`.
 - the returnType is `int`.
 - the Function Body contains the transformation logic: the `if-else` code above.
+
+In order to make this function useful in SensESP, we're going to put it in a Class, and in keeping with SensESP convention, it will be defined in its own .h file:
+```
+#ifndef _bool_to_int_H_
+#define _bool_to_int_H_
+
+#include "lambda_transform.h"
+
+// BoolToInt inherits from a specialized LambdaTransform type
+class BoolToInt : public LambdaTransform<bool, int> {
+ public:
+  BoolToInt() : LambdaTransform<bool, int>(&(BoolToInt::bool_to_int_function)) {}
+
+ private:
+  // Function implementing the actual transformation logic
+  int bool_to_int_function(bool input) {
+    if input == true {
+       return 1;
+     }
+     else {
+       return -1
+     }
+  };
+};
+
+#endif
+```
+
+
 
 Now we need to instantiate a LambdaTransform object that uses our `bool_to_int_function`.
 ```
