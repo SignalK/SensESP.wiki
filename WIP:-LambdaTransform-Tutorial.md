@@ -5,3 +5,7 @@ Originally, each Transform was written as its own separate Class, with its own .
 The LambdaTransform is based on a "lambda expression", a relatively recent programming method for creating functions when and where you need them. This [RIP Tutorial](https://riptutorial.com/cplusplus/example/1854/what-is-a-lambda-expression-) does an excellent job of explaining them, so it will not be repeated here. Read as much of that as you like, then return here for this tutorial, which will walk you through creating and using a lambda expression in several LambdaTransform examples.
 
 If you're already familiar with lambda expressions, and/or if you're a relatively experienced C++ developer, you may be able to learn all you need to learn about the LambdaTransform by looking at the [lambda_transform header file](https://github.com/SignalK/SensESP/blob/master/src/transforms/lambda_transform.h) and the [lambda_transform.cpp example](https://github.com/SignalK/SensESP/blob/master/examples/lambda_transform.cpp).
+
+If this is all new to you, let's get started!
+
+###Example #1: The Simplest LambdaTransform Ever
