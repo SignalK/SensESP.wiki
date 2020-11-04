@@ -23,7 +23,7 @@ auto bool_to_int_function = [](bool input) ->int {
      }
 };
 ```
-The basic format of a lambda expression is `[] () {}` - the Capture List, the Parameter List, and the Function Body, respectively. A slight variation on this basic format is to specify the return type of the function body, like this: `[] () ->returnType {}`, which is the format used by the LambdaTransform. Look at the code above:
+The basic format of a lambda expression is `[] () {}` - the Capture List, the Parameter List, and the Function Body, respectively. A slight variation on this basic format is to specify the return type of the function body, like this: ```[] () ->returnType {}```, which is the format used by the LambdaTransform. Look at the code above:
 - the Capture List is empty, and always is in the LambdaTransform.
 - the Parameter list has one parameter: a `bool` called `input`.
 - the returnType is `int`.
