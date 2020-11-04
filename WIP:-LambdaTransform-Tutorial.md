@@ -8,4 +8,4 @@ If you're already familiar with lambda expressions, and/or if you're a relativel
 
 If this is all new to you, let's get started!
 
-###Example #1: The Simplest LambdaTransform Ever
+## Example #1: The Simplest LambdaTransform Ever
