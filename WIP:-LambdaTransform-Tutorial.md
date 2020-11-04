@@ -33,35 +33,6 @@ which is the format used by the LambdaTransform. Look at the code above:
 - the returnType is `int`.
 - the Function Body contains the transformation logic: the `if-else` code above.
 
-In order to make this function useful in SensESP, we're going to put it in a Class, and in keeping with SensESP convention, it will be defined in its own .h file:
-```
-#ifndef _bool_to_int_H_
-#define _bool_to_int_H_
-
-#include "lambda_transform.h"
-
-// BoolToInt inherits from a specialized LambdaTransform type
-class BoolToInt : public LambdaTransform<bool, int> {
- public:
-  BoolToInt() : LambdaTransform<bool, int>(&(BoolToInt::bool_to_int_function)) {}
-
- private:
-  // Function implementing the actual transformation logic
-  int bool_to_int_function(bool input) {
-    if input == true {
-       return 1;
-     }
-     else {
-       return -1
-     }
-  };
-};
-
-#endif
-```
-
-
-
 Now we need to instantiate a LambdaTransform object that uses our `bool_to_int_function`.
 ```
 auto bool_to_int_transform = new LambdaTransform<float, float>(bool_to_int_function);
