@@ -33,3 +33,10 @@ Now we need to instantiate a LambdaTransform object that uses our `bool_to_int_f
 ```
 auto bool_to_int_transform = new LambdaTransform<float, float>(bool_to_int_function);
 ```
+Finally, we use it to transform the output of a made-up Sensor called a BooleanOutput into an integer, then send it to Signal K:
+```
+auto* boolean_output = new BooleanOutput(pin, read_delay, boolean_output_config_path);
+
+boolean_output->connect_to(bool_to_int_transform)
+   ->connect_to(new SKOutputInt("some.sk.path");
+```
