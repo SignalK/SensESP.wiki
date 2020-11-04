@@ -27,5 +27,9 @@ The basic format of a lambda expression is `[] () {}` - the Capture List, the Pa
 - the Capture List is empty, and always is in the LambdaTransform.
 - the Parameter list has one parameter: a `bool` called `input`.
 - the returnType is `int`.
-- the Function Body is the `if else` code.
+- the Function Body contains the transformation logic: the `if-else` code above.
 
+Now we need to instantiate a LambdaTransform object that uses our `bool_to_int_function`.
+```
+auto bool_to_int_transform = new LambdaTransform<float, float>(bool_to_int_function);
+```
