@@ -48,3 +48,6 @@ auto* digital_input = new DigitalInputValue(pin, INPUT, CHANGE);
 digital_input->connect_to(int_to_bool_transform)
              ->connect_to(new SKOutputBool("some.sk.path"));
 ```
+In SensESP, all of the code we've written so far would all be together inside `main.cpp`, after the SensESPApp is created, and before it's enabled. This is the "meat" of the program - the part that does all the gathering and processing and sending of data to the Signal K Server. 
+
+## Example #2: A Basic LambdaTransform with One Parameter
