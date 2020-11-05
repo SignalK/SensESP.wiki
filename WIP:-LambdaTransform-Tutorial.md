@@ -8,18 +8,18 @@ If you're already familiar with lambda expressions, and/or if you're a relativel
 
 If this is all new to you, let's get started!
 
-## Example #1: The Simplest LambdaTransform Ever
-This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters. It will take a `bool` as input and transform it to an `int`: `true` will be transformed into 1, and `false` will be transformed into -1. 
+## Example #1: A Very Basic LambdaTransform
+This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters other than `input`, which is the value coming into the Transform to be transformed. It will take an `int` as input and transform it into a `bool`: 1 will be transformed into `true` and `0` will be transformed into `false`. 
 
 First, let's write the function that's going to do the work of this Transform, and describe the lambda expression syntax in the process.
 
 ```
-int bool_to_int_function = [](bool input) ->int {
-     if (input == true) {
-       return 1;
+auto int_to_bool_function = [](int input) ->bool {
+     if (input == 1) {
+       return true;
      }
-     else {
-       return -1;
+     else { // input == 0
+       return false;
      }
 };
 ```
@@ -27,16 +27,23 @@ The basic format of a lambda expression is `[] () {}` - the Capture List, the Pa
 ```
 [] () ->returnType {}
 ```
-which is the format used by the LambdaTransform. Look at the code above:
+which is the format we'll use in our first example because it adds a little clarity. Look at the code above:
 - the Capture List is empty, and always is in the LambdaTransform.
 - the Parameter List has one parameter: a `bool` called `input`.
-- the returnType is `int`.
+- the returnType is `bool`.
 - the Function Body contains the transformation logic: the `if-else` code above.
 
-Now we need to instantiate a LambdaTransform object that uses our `bool_to_int_function`.
+Now we need to instantiate a LambdaTransform object that uses our `int_to_bool_function`.
 ```
-auto bool_to_int_transform = new LambdaTransform<float, float>(bool_to_int_function);
+auto int_to_bool_transform = new LambdaTransform<int, bool>(int_to_bool_function);
 ```
+- `auto` is the return type of this transform and will be determined by the compiler; it will be whatever is returned by our `int_to_bool_function`. (So, it will be a `bool`.)
+- `int_to_bool_transform` is the name of the LambdaTransform object. (Actually, it's a pointer to the object, since it's created by `new`.)
+- `LambdaTransform<int, bool>(int_to_bool_function)` does two things: it says that our Transform is going to have an `int` as input and a `bool` as output (with the `LambdaTransform<int, bool>` part); and it says the function that we want to call whenever a value is passed to this Transform is our `int_to_bool_funtion`.
+
+
+
+
 Finally, we use it to transform the output of a made-up Sensor called a BooleanOutput into an integer, then send it to Signal K:
 ```
 auto* boolean_output = new BooleanOutput(pin, read_delay, boolean_output_config_path);
