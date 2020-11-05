@@ -15,7 +15,7 @@ First, let's write the function that's going to do the work of this Transform, a
 
 ```
 int bool_to_int_function = [](bool input) ->int {
-     if input == true {
+     if (input == true) {
        return 1;
      }
      else {
