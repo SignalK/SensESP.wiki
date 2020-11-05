@@ -41,13 +41,10 @@ auto int_to_bool_transform = new LambdaTransform<int, bool>(int_to_bool_function
 - `int_to_bool_transform` is the name of the LambdaTransform object. (Actually, it's a pointer to the object, since it's created by `new`.)
 - `LambdaTransform<int, bool>(int_to_bool_function)` does two things: it says that our Transform is going to have an `int` as input and a `bool` as output (with the `LambdaTransform<int, bool>` part); and it says the function that we want to call whenever a value is passed to this Transform is our `int_to_bool_funtion`.
 
-
-
-
-Finally, we use it to transform the output of a made-up Sensor called a BooleanOutput into an integer, then send it to Signal K:
+Finally, we use it to transform the integer output of a DigitalInputValue Sensor into `true` or `false` , then send it to Signal K:
 ```
-auto* boolean_output = new BooleanOutput(pin, read_delay, boolean_output_config_path);
+auto* digital_input = new DigitalInputValue(pin, INPUT, CHANGE);
 
-boolean_output->connect_to(bool_to_int_transform)
-   ->connect_to(new SKOutputInt("some.sk.path");
+digital_input->connect_to(int_to_bool_transform)
+             ->connect_to(new SKOutputBool("some.sk.path"));
 ```
