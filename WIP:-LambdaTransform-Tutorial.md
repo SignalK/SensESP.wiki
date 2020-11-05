@@ -29,7 +29,7 @@ The basic format of a lambda expression is `[] () {}` - the Capture List, the Pa
 ```
 which is the format we'll use in our first example because it adds a little clarity. Look at the code above:
 - the Capture List is empty, and always is in the LambdaTransform.
-- the Parameter List has one parameter: a `bool` called `input`.
+- the Parameter List has one parameter: an `int` called `input`.
 - the returnType is `bool`.
 - the Function Body contains the transformation logic: the `if-else` code above.
 
