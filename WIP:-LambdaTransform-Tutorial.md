@@ -90,7 +90,7 @@ auto float_to_bool_transform = new LambdaTransform<float, bool, int>
 ```
 So now we have a Transform that takes in a `float`, outputs a `bool`, and uses an `int` in the logic of the transformation function. The function that's going to be called is our `float_to_bool_function`, with `298` as the `threshold` parameter used in that function. We have defined the configuration data for `threshold` in `param_data`, and finally, we've provided the path to get to that configuration data in the Config UI: `"/coolantTemperature/threshold".
 
-Finally, the Transform will be used just like in the first example:
+Finally, the Transform will be used just like in the first example: the output of a sensor (`temp_sensor`) is connected to our LambdaTransform (`float_to_bool_transform`), the output of which is sent to Signal K as a bool:
 ```
 temp_sensor->connect_to(float_to_bool_transform)
            ->connect_to(new SKOutputBool("some.sk.path"));
