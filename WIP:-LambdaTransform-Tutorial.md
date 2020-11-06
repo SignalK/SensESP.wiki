@@ -81,7 +81,7 @@ auto float_to_bool_transform = new LambdaTransform<float, bool, int>
 
 Notice these differences from the first example:
 - The LambdaTransform template now has three types instead of two: the input type `float`, the output type `bool`, and the type of the first parameter to our transform function, `int`.
-- The parameter list for the function itself now has three parameters instead of just one: the name of our function, which we had in the first example; the `threshold` parameter (298); the pointer to the array of ParamInfo (`param_data`).
+- The parameter list for the function itself now has three parameters instead of just one: the name of our function, which we had in the first example; the `threshold` parameter (298); and the pointer to the array of ParamInfo (`param_data`).
 
 Those are the only required parameters in this case, but if we want to make `threshold` configurable in the Config UI, we need to provide the configuration path for it, too, with one additional parameter, `"/coolantTemperature/threshold"`.
 ```
