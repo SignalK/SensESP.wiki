@@ -67,7 +67,7 @@ The differences in this function, compared to our first example, are:
 - There's a new parameter: an `int` called `threshold`.
 - The new paramter is used in the function body, to help decide what to output.
 
-Another difference in this example is that, now that we have a parameter other than `input`, we have to describe it. Each parameter is described in a `struct` called `ParamInfo`, and it includes the parameter name ("threshold" in this example), and a parameter label that will be displayed in the Config UI ("Threshold" in this example). It's declared / defined in this example like this:
+Another difference in this example is that, now that we have a parameter other than `input`, we have to describe it. (Every LambdaTransform has `input` as a parameter, and since it comes from a Sensor or another Tranform, it doesn't have to be described.) Each additional parameter is described in a `struct` called `ParamInfo`, and it includes the parameter name ("threshold" in this example), and a parameter label that will be displayed in the Config UI ("Threshold" in this example). It's declared / defined in this example like this:
 ```
 const ParamInfo* param_data = new ParamInfo[1]{
       {"threshold", "Threshold"}
