@@ -51,3 +51,47 @@ digital_input->connect_to(int_to_bool_transform)
 In SensESP, all of the code we've written so far would all be together inside `main.cpp`, after the SensESPApp is created, and before it's enabled. This is the "meat" of the program - the part that does all the gathering and processing and sending of data to the Signal K Server. 
 
 ## Example #2: A Basic LambdaTransform with One Parameter
+This example is going to get a bit more complex, but not much: we're just going to add a parameter to the function that does the transformation.
+```
+auto float_to_bool_function = [](float input, int threshold) -> bool {
+     if (input >= threshold) {
+       return true;
+     }
+     else {  // input < threshold
+       return false;
+     }
+  };
+```
+The differences in this function, compared to our first example, are:
+- The input type is `float`.
+- There's a new parameter: an `int` called `threshold`.
+- The new paramter is used in the function body, to help decide what to output.
+
+Another difference in this example is that, now that we have a parameter other than `input`, we have to describe it. Each parameter is described in a `struct` called `ParamInfo`, and it includes the parameter name ("threshold" in this example), and a parameter label that will be displayed in the Config UI ("Threshold" in this example). It's declared / defined in this example like this:
+```
+const ParamInfo* param_data = new ParamInfo[1]{
+      {"threshold", "Threshold"}
+};
+```
+Now, when we instantiate our LambdaTransform object, it looks like this:
+```
+auto float_to_bool_transform = new LambdaTransform<float, bool, int>
+         (float_to_bool_function, 298, param_data);
+```
+
+Notice these differences from the first example:
+- The LambdaTransform template now has three types instead of two: the input type `float`, the output type `bool`, and the type of the first parameter to our transform function, `int`.
+- The parameter list for the function itself now has three parameters instead of just one: the name of our function, which we had in the first example; the `threshold` parameter (298); the pointer to the array of ParamInfo (`param_data`).
+
+Those are the only required parameters in this case, but if we want to make `threshold` configurable in the Config UI, we need to provide the configuration path for it, too, with one additional parameter, `"/coolantTemperature/threshold"`.
+```
+auto float_to_bool_transform = new LambdaTransform<float, bool, int>
+         (float_to_bool_function, 298, param_data, "/coolantTemperature/threshold");
+```
+So now we have a Transform that takes in a `float`, outputs a `bool`, and uses an `int` in the logic that determines the output value. The function that's going to be called is our `float_to_bool_function`, with `298` as the `threshold` parameter used in that function. We have defined the configuration data for `threshold` in `param_data`, and finally, we've provided the path to get to that configuration data in the Config UI: `"/coolantTemperature/threshold".
+
+Finally, the Transform will be used just like in the first example:
+```
+temp_sensor->connect_to(float_to_bool_transform)
+           ->connect_to(new SKOutputBool("some.sk.path"));
+```
