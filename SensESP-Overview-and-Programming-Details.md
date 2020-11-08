@@ -19,10 +19,7 @@ The parameters to the constructor, including their default values, are:
 ```
 SensESPApp(String hostname = "SensESP", String ssid = "",
              String wifi_password = "", String sk_server_address = "",
-             uint16_t sk_server_port = 0, StandardSensors sensors = ALL,
-             int led_pin = LED_PIN, bool enable_led = ENABLE_LED,
-             int led_ws_connected = 200, int led_wifi_connected = 1000,
-             int led_offline = 2000);
+             uint16_t sk_server_port = 0);
 ```
 
 See below for a description of each of them.
