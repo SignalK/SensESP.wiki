@@ -2,6 +2,7 @@ NOTE - ESP32 ONLY: A bug was introduced in PlatformIO Core Version 5.0 that does
 1. In the `[platformio]` section of your Project's `platformio.ini`, comment out all but `d1_mini`.
 2. Build the Project.
 3. Comment out `d1_mini`, and un-comment the ESP32 board you're building for.
+
 Hopefully this bug will be fixed soon in PlatformIO.
 
 # SensESP
