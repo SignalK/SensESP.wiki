@@ -1,3 +1,9 @@
+NOTE - ESP32 ONLY: A bug was introduced in PlatformIO Core Version 5.0 that doesn't properly pull in all library dependencies in all situations. ([Here](https://github.com/platformio/platformio-core/issues/3729) is the Issue.) If you are using an ESP32, you must build for an ESP8266 first, or the ESP32 build will fail. This is true only for a truly "clean" build: no `~/.platformio` directory, and no `.pio` directory in your Project directory. Here is the work-around, which you must do for your first Build of a Project, and any time after you delete `~/.platformio` and your Project's `.pio` directory.
+1. In the `[platformio]` section of your Project's `platformio.ini`, comment out all but `d1_mini`.
+2. Build the Project.
+3. Comment out `d1_mini`, and un-comment the ESP32 board you're building for.
+Hopefully this bug will be fixed soon in PlatformIO.
+
 # SensESP
 
 SensESP is a Signal K sensor development library for ESP8266
