@@ -41,9 +41,11 @@ class YourClassName : public NumericSensor {
               float output_scale = 1024.);
   (the rest of the Class definition goes here)
 ```
-In the above example, `@brief` identifies the brief description; `@param[in] pin` identifies a parameter called `pin` that is an input to the constructor.
+In the above example, `@brief` identifies the brief description; `@param[in] pin` starts the description of a parameter called `pin` that is an input to the constructor.
 
 If your Class uses a template, you can describe the template parameters like this: `@tparam C The class of the Consumer for this Transform`.
+
+All other Doxygen commenting key words are recognized, so use them if you like.
 
 ### GitHub / Git / SensESP Overview (skip if you already know how Git / GitHub work)
 
