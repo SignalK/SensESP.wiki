@@ -18,6 +18,33 @@ If you like SensESP and want to make it even better, please do! It's written in 
 
 - Normally, you should not need to modify `platformio.ini` for your PR. However, if you're adding code that requires a new library dependency, add the dependency both to `library.json` and `platformio.ini`. If you have questions, the best place to discuss SensESP is on [Slack](https://signalk-dev.slack.com), in the `#sensors` channel.
 
+### Write Comments That Create Interactive Documentation
+SensESP is set up to generate Doxygen documentation files from the comments in the .h files, if you follow the appropriate formatting for you comments. So if you create a new .h file, or if you're working on an existing one, please use the following comment format for every Class definition. Notice that the comments go after `public:` inside the Class definition.
+
+```
+class YourClassName : public NumericSensor {
+ public:
+  /**
+   * @brief One-line description of what this class does
+   *
+   * More detailed description of what the class does, along with any
+   * specific information an end-user might need to know to use the
+   * class.
+   *
+   * @param[in] pin The GPIO pin to read. On ESP8266, always A0. On ESP32, at
+   * the moment only ADC channel 1 (pins 32..39) is supported.
+   * @param[in] read_delay Time delay between consecutive readings, in ms
+   * @param[in] config_path Configuration path for the sensor
+   * @param[in] output_scale The maximum scale of the output
+   */
+  YourClassName(uint8_t pin = A0, uint read_delay = 200, String config_path = "",
+              float output_scale = 1024.);
+  (the rest of the Class definition goes here)
+```
+In the above example, `@brief` identifies the brief description; `@param[in] pin` identifies a parameter called `pin` that is an input to the constructor.
+
+If your Class uses a template, you can describe the template parameters like this: `@tparam C The class of the Consumer for this Transform`.
+
 ### GitHub / Git / SensESP Overview (skip if you already know how Git / GitHub work)
 
 - Your Git SensESP "working directory" (the directory where Git will store all of its info, manage commits, etc.) is the directory where you clone your fork of SensESP into. For example: ~/Documents/GitHubProjects/SensESP
