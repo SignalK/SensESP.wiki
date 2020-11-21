@@ -19,7 +19,7 @@ If you like SensESP and want to make it even better, please do! It's written in 
 - Normally, you should not need to modify `platformio.ini` for your PR. However, if you're adding code that requires a new library dependency, add the dependency both to `library.json` and `platformio.ini`. If you have questions, the best place to discuss SensESP is on [Slack](https://signalk-dev.slack.com), in the `#sensors` channel.
 
 ### Write Comments That Create Interactive Documentation
-SensESP is set up to generate Doxygen documentation files from the comments in the .h files, if you follow the appropriate formatting for you comments. So if you create a new .h file, or if you're working on an existing one, please use the following comment format for every Class definition.
+SensESP is set up to generate Doxygen documentation files from the comments in the .h files, if you follow the appropriate formatting for your comments. So if you create a new .h file, or if you're working on an existing one, please use the following comment format for every Class definition.
 
 ```
   /**
