@@ -29,11 +29,11 @@ SensESP is set up to generate Doxygen documentation files from the comments in t
    * specific information an end-user might need to know to use the
    * class.
    *
-   * @param[in] pin The GPIO pin to read. On ESP8266, always A0. On ESP32, at
+   * @param pin The GPIO pin to read. On ESP8266, always A0. On ESP32, at
    * the moment only ADC channel 1 (pins 32..39) is supported.
-   * @param[in] read_delay Time delay between consecutive readings, in ms
-   * @param[in] config_path Configuration path for the sensor
-   * @param[in] output_scale The maximum scale of the output
+   * @param read_delay Time delay between consecutive readings, in ms
+   * @param config_path Configuration path for the sensor
+   * @param output_scale The maximum scale of the output
    */
 class YourClassName : public NumericSensor {
  public:
@@ -41,7 +41,7 @@ class YourClassName : public NumericSensor {
               float output_scale = 1024.);
   (the rest of the Class definition goes here)
 ```
-In the above example, `@brief` identifies the brief description; `@param[in] pin` starts the description of a parameter called `pin` that is an input to the constructor.
+In the above example, `@brief` identifies the brief description; `@param pin` starts the description of a parameter to the constructor called `pin`.
 
 If your Class uses a template, you can describe the template parameters like this: `@tparam C The class of the Consumer for this Transform`.
 
