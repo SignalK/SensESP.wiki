@@ -49,7 +49,8 @@ Open `/YourProjectName/src/main.cpp`. The default template is for the Arduino ID
 ### Hard-coding Certain Program Attributes
 All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program parameters directly in main.cpp by using one of two different approaches: with the SensESPApp constructor, or using the C++ "builder pattern". Now, although the old way still works, you have the option to use either of these new approaches, which you'll see in some of the example files.
 ```
-// Option 1: Create the SensESPApp with some program attributes passed as parameters to the SensESPApp constructor:
+// Option 1: Create the SensESPApp with some program attributes passed as parameters
+// to the SensESPApp constructor:
 
 sensesp_app = new SensESPApp("sensesp-illum-example", "My WiFi SSID",
                                "my_wifi_password", "skdev.lan", 80, NONE);
@@ -66,7 +67,11 @@ SensESPApp(String hostname = "SensESP", String ssid = "",
 See below for a description of each of them.
 
 ```
-   // Option 2: Create a SensESPAppBuilder object, then set some or all of the program attributes. Note that if you use the "builder", you do NOT specifically create an instance of the SensESPApp - that's done by the builder when you call "get_app()" on the last line. Note also that there are more attributes you can set with the "builder" than by passing parameters to the SensESPApp constructor.
+   // Option 2: Create a SensESPAppBuilder object, then set some or all of the program
+// attributes. Note that if you use the "builder", you do NOT specifically create an instance
+// of the SensESPApp - that's done by the builder when you call "get_app()" on the last line.
+// Note also that there are more attributes you can set with the "builder" than by passing
+// parameters to the SensESPApp constructor.
 
   SensESPAppBuilder builder;
 
@@ -79,7 +84,9 @@ See below for a description of each of them.
               ->set_led_blinker(true, 1000, 2500, 4000);
               ->get_app(); 
 ```
-You can use as many of the "set" options as you want, and either comment out, or just not use, any of the others. For example, you may want to specify the "standard sensors" you want to see in Signal K (see below) and the wifi credentials, like this:
+You can use as many of the "set" options as you want, and either comment out, or just not use,
+// any of the others. For example, you may want to specify the "standard sensors" you want to
+// see in Signal K (see below) and the wifi credentials, like this:
 ```
 sensesp_app = builder.set_standard_sensors(UPTIME)
               ->set_wifi("boatWifi", "ahoyMatie!")
