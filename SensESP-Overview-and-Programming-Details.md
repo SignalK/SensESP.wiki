@@ -67,7 +67,7 @@ SensESPApp(String hostname = "SensESP", String ssid = "",
 See below for a description of each of them.
 
 ```
-   // Option 2: Create a SensESPAppBuilder object, then set some or all of the program
+// Option 2: Create a SensESPAppBuilder object, then set some or all of the program
 // attributes. Note that if you use the "builder", you do NOT specifically create an instance
 // of the SensESPApp - that's done by the builder when you call "get_app()" on the last line.
 // Note also that there are more attributes you can set with the "builder" than by passing
