@@ -41,6 +41,8 @@ framework = arduino
 
 Now you should have a `platformio.ini` that will work for your board, and that has all the settings that have been determined to be necessary for SensESP.
 
+Note that the `platformio.ini` file you now have points to the most recent "Release" version of SensESP. (`lib_deps = SignalK/SensESP`) It's the version that's in the branch called "latest" in the GitHub repo. If you want to use the `master` branch, which has all of the most recently-merged Pull Requests, you need to change that to `lib_deps = https://github.com/SignalK/SensESP`.
+
 ### Working with main.cpp
 In a Platformio Project, the primary source code file is called `main.cpp` (not `YourProject.ino` like it is in the Arduino IDE). When you create a new Project, PlatformIO creates a `main.cpp` for you, but you can't use it for SensESP.
 
