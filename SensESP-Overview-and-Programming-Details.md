@@ -47,9 +47,10 @@ In a Platformio Project, the primary source code file is called `main.cpp` (not 
 Open `/YourProjectName/src/main.cpp`. The default template is for the Arduino IDE, but a SensESP `main.cpp` file will look very different. Replace the contents of `main.cpp` with the contents of one of the SensESP examples in https://github.com/SignalK/SensESP/tree/master/examples. (This is a good one to start with: https://github.com/SignalK/SensESP/blob/master/examples/analog_input.cpp.) Check that the settings (pin numbers, etc.) match your hardware. Then click on the checkmark icon on the blue status bar along the bottom of your screen. (That's the "Build" shortcut.) If the build succeeds, you can plug in your ESP board and press "Upload and Monitor".
 
 ### Hard-coding Certain Program Attributes
-All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program parameters directly in main.cpp by using one of two different approaches: with the SensESPApp constructor, or using the C++ "builder pattern". Now, although the old way still works, you have the option to use either of these approaches, which you'll see in some of the example files.
+All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program parameters directly in main.cpp by using one of two different approaches: with the SensESPApp constructor, or using the C++ "builder pattern". Now, although the old way still works, you have the option to use either of these new approaches, which you'll see in some of the example files.
 ```
-// Create the SensESPApp with some hard-coded parameters
+// Option 1: Create the SensESPApp with some program attributes passed as parameters to the SensESPApp constructor:
+
 sensesp_app = new SensESPApp("sensesp-illum-example", "My WiFi SSID",
                                "my_wifi_password", "skdev.lan", 80, NONE);
 ```
@@ -65,13 +66,14 @@ SensESPApp(String hostname = "SensESP", String ssid = "",
 See below for a description of each of them.
 
 ```
-   // Create a builder object
+   // Option 2: Create a SensESPAppBuilder object, then set some or all of the program attributes. Note that if you use the "builder", you do NOT specifically create an instance of the SensESPApp - that's done by the builder when you call "get_app()" on the last line. Note also that there are more attributes you can set with the "builder" than by passing parameters to the SensESPApp constructor.
+
   SensESPAppBuilder builder;
 
-  // Set whatever options you want, then create the global SensESPApp() object.
+  // Set whatever options you want, then create the global SensESPApp() object with get_app():
   sensesp_app = builder.set_standard_sensors(UPTIME)
               ->set_hostname("SensESPtest")
-              //->set_sk_server("10.10.10.1", 3000)
+              // ->set_sk_server("10.10.10.1", 3000) // Don't specify server address or port
               ->set_wifi("boatWifi", "ahoyMatie!")
               ->set_led_pin(13);
               ->set_led_blinker(true, 1000, 2500, 4000);
