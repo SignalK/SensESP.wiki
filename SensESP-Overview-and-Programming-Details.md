@@ -245,4 +245,6 @@ This will group the configuration entries in the web interface into two groups: 
 
 SensESP is a complex library and unfortunately, library dependency issues are not uncommon, especially if you've had the project around for a while and the upstream dependencies have changed. The first thing you should _always_ try is deleting your local `.pio` directory within your project directory. That will make PlatformIO re-download and recompile all dependency libraries and is often enough to resolve problems.
 
+Also, see the [Troubleshooting page of the Wiki](https://github.com/SignalK/SensESP/wiki/Troubleshooting).
+
 Also, join the Signalk-dev Slack and ask on the `#sensors` channel.
