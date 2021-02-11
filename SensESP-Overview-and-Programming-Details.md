@@ -126,6 +126,8 @@ In each case, make sure you're using the correct number for the pin, by looking 
 ### Sensors
 A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transform. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. The combination of a BME280 Sensor (the software) and a BME280value Sensor (also software) knows how to read the temperature, humidity, and pressure from a phyical Adafruit BME280 sensor.
 
+Code to read from many sensors is built-in to SensESP. You can browse a list of them [here](https://github.com/SignalK/SensESP/tree/master/src/sensors). Code to read even more sensors can be found [here](https://github.com/SensESP).
+
 ### Transforms
 A Transform is a class that takes a value as input (from a Sensor, or from another Transform), does something with that value (transforms it), then outputs the new value, either to another Transform, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
 ```
