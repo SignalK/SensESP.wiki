@@ -1,4 +1,6 @@
-SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP8266 or ESP32 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. It must be used with the PlatformIO IDE - it won't work with the Arduino IDE.
+SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP8266 or ESP32 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. (See [Sensors](#sensors) and [Transforms](#transforms) below.)
+
+It must be used with the PlatformIO IDE - it won't work with the Arduino IDE.
 
 As the end user, you create a new project in PlatformIO and then modify its `platformio.ini` and `main.cpp` files. When you create a new project, those two files will be very generic - don't use them. See the detailed instructions below for getting these two files properly set up.
 
