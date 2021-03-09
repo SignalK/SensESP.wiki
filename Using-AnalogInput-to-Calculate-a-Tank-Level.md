@@ -6,7 +6,9 @@ For all of these examples, we'll use a tank level sensor that reads the level of
 
 ### EXAMPLE 1: a tank level sensor that outputs 0 when the tank is empty and 1023 when the tank is full.
 You, being human, would rather see empty and full expressed as a percentage from 0 to 100. When you instantiate your AnalogInput Sensor, do it with an `output_scale` of 100, like this:
-`auto* tank_level = new AnalogInput(pin, read_delay, config_path, 100);` // assume `pin`, read_delay`, and `config_path` are already defined in main.cpp
+```
+auto* tank_level = new AnalogInput(pin, read_delay, config_path, 100); // assume `pin`, read_delay`, and `config_path` are already defined in main.cpp
+```
 AnalogInput will convert any value from empty (0) to full (1023) into the proper percentage from empty (0) to full (100). Ta da!
 
 However... tank levels are supposed to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 100 for the `output_scale`, you need to divide it by 100: 100 / 100 = 1.
