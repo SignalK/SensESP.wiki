@@ -23,17 +23,17 @@ It will be very unusual for your sensor to output its full scale value (1023 in 
 
 We still want to express our final output as a percentage of full, so now, a value of 826 should be output as 100 (percent). A little algebra:
 
-1024 / 826 = X / 100
-1.239709443 = X / 100
-1.239709443 x 100 = X / 100 x 100
-123.9709443 = X (round to 124)
+- 1024 / 826 = X / 100
+- 1.239709443 = X / 100
+- 1.239709443 x 100 = X / 100 x 100
+- 123.9709443 = X (round to 124)
 
 So if you set `output_scale` to 124, a reading of 826 will be 100 on that scale.
 The simple formula for you to use to calculate your output_scale is:
 
-output_scale = 1024 / range x 100
+- output_scale = 1024 / range x 100
 or even simpler:
-output_scale = 102400 / range (102400 / 826 = 123.9709443, which you can round to 124)
+- output_scale = 102400 / range (102400 / 826 = 123.9709443, which you can round to 124)
 ```
 auto* tank_level = new AnalogInput(pin, read_delay, config_path, 124);
 ``` 
@@ -54,9 +54,9 @@ tank_level->connect_to(new SKOutputNumber(sk_path)); // assumes sk_path has alre
 ```
 Get these two values for your tank: the value when the tank is empty, and the value when the tank is full (with examples):
 
-empty_value (43)
-full_value (991)
-range = full_value minus empty_value (991 - 43 = 948)
+- empty_value (43)
+- full_value (991)
+- range = full_value minus empty_value (991 - 43 = 948)
 
 We want to spread 948 equally across the percentage range of 0 - 100, so:
 
@@ -64,9 +64,9 @@ range divided by 100 = "output units per percent" = 948 / 100 = 9.48
 
 In other words, each percentage point represents 9.48 "output units" from the AnalogIn pin. So if we take whatever the output is from AnalogIn and divide it by 9.48, we'll get the appropriate percentage:
 
-empty tank: 43 / 9.48 = 4.536
-half full tank: (43 + 474) (which is 1/2 the range) / 9.48 = 54.536
-full tank: 991 / 9.48 = 104.536
+- empty tank: 43 / 9.48 = 4.536
+- half full tank: (43 + 474) (which is 1/2 the range) / 9.48 = 54.536
+- full tank: 991 / 9.48 = 104.536
 
 Obviously, every value is 4.536 bigger than it should be, so we know that our `offset` parameter needs to be `-4.536`.
 
@@ -74,19 +74,19 @@ Above, we're dividing our raw value by 9.48, but `multiplier` is a multiplier, n
 
 multiplier = 1 / divisor (1 / 9.48 = 0.1055), and prove it with the same three sample numbers above:
 
-43 x 0.1055 = 4.536: add the `offset` (-4.536), and you get 0%.
-(43 + 474) x 0.1055 = 54.546: add the `offset` (-4.536), and you get 50%.
-991 x 0.1055 = 104.551: add the `offset` (-4.536), and you get 100.015%, which rounds to 100%.
+- 43 x 0.1055 = 4.536: add the `offset` (-4.536), and you get 0%.
+- (43 + 474) x 0.1055 = 54.546: add the `offset` (-4.536), and you get 50%.
+- 991 x 0.1055 = 104.551: add the `offset` (-4.536), and you get 100.015%, which rounds to 100%.
 
 So, by making Linear's `multiplier` = 0.1055 and `offset` = -4.536, it will convert any value from  AnalogInput into a percentage from 0 - 100.
 
 Here are your important numbers and formulas for this example:
-empty_value
-full_value
-range = full_value - empty_value
-divisor = range / 100
-multiplier = 1 / divisor
-offset = 100 - full_value x multiplier
+- empty_value
+- full_value
+- range = full_value - empty_value
+- divisor = range / 100
+- multiplier = 1 / divisor
+- offset = 100 - full_value x multiplier
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
@@ -108,9 +108,9 @@ tank_level->connect_to(new SKOutputNumber(sk_path)); // assumes sk_path has alre
 ```
 Get these two values for your tank: the value when the tank is empty, and the value when the tank is full (with example numers):
 
-empty_value = 43
-full_value = 991
-range = full_value minus empty_value (991 - 43 = 948)
+- empty_value = 43
+- full_value = 991
+- range = full_value minus empty_value (991 - 43 = 948)
 
 In addition, you need to know the value of an average flush:
 - with the tank not close to being full, record the value: for example, 354
@@ -120,13 +120,13 @@ In addition, you need to know the value of an average flush:
 Now you know that your range is 948 and an average flush is 21, so you have about 45 flushes in a full tank. (948 / 21 = 45)
 
 Here are the important values and formulas, with our example numbers:
-empty_value (43)
-full_value (991)
-range (991 - 43 = 948)
-avg_flush (21)
-total_flushes (45)
-multiplier = 1 / avg_flush (1 / 21 = 0.0476)
-offset = total_flushes - (full_value x multiplier)  (45 - (991 x 0.0476) = 45 - 47.1716 = -2.1716)
+- empty_value (43)
+- full_value (991)
+- range (991 - 43 = 948)
+- avg_flush (21)
+- total_flushes (45)
+- multiplier = 1 / avg_flush (1 / 21 = 0.0476)
+- offset = total_flushes - (full_value x multiplier)  (45 - (991 x 0.0476) = 45 - 47.1716 = -2.1716)
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
