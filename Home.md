@@ -5,4 +5,6 @@ Welcome to the SensESP wiki!
 [Contributing Code to SensESP](https://github.com/SignalK/SensESP/wiki/Contributing-to-the-SensESP-Project)
 If you would like to contribute code to SensESP, you must follow these guidelines.
 
+[Calculating a Tank Level](https://github.com/SignalK/SensESP/wiki/Using-AnalogInput-to-Calculate-a-Tank-Level)
+
 [Troubleshooting](https://github.com/SignalK/SensESP/wiki/Troubleshooting)
