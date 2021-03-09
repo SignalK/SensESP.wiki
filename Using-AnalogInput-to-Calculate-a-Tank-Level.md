@@ -60,7 +60,7 @@ Get these two values for your tank: the value when the tank is empty, and the va
 
 We want to spread 948 equally across the percentage range of 0 - 100, so:
 
-- range divided by 100 = "output units per percent" = 948 / 100 = 9.48
+- range divided by 100 = "output units per percent" (948 / 100 = 9.48)
 
 In other words, each percentage point represents 9.48 "output units" from the AnalogIn pin. So if we take whatever the output is from AnalogIn and divide it by 9.48, we'll get the appropriate percentage:
 
@@ -108,14 +108,14 @@ tank_level->connect_to(new SKOutputNumber(sk_path)); // assumes sk_path has alre
 ```
 Get these two values for your tank: the value when the tank is empty, and the value when the tank is full (with example numers):
 
-- empty_value = 43
-- full_value = 991
+- empty_value (43)
+- full_value (991)
 - range = full_value minus empty_value (991 - 43 = 948)
 
 In addition, you need to know the value of an average flush:
-- with the tank not close to being full, record the value: for example, 354
-- flush the head 3 times, and record the value: for example, 417
-- calculate the average per flush: (417 - 354) / 3 = 21
+- with the tank not close to being full, record the value: (354)
+- flush the head 3 times, and record the value: (417)
+- calculate the average per flush: ((417 - 354) / 3 = 21)
 
 Now you know that your range is 948 and an average flush is 21, so you have about 45 flushes in a full tank. (948 / 21 = 45)
 
