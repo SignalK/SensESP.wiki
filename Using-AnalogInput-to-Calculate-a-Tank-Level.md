@@ -4,7 +4,8 @@ When you use an Analog Input pin on any microcontroller, the input is going to b
 
 For all of these examples, we'll use a tank level sensor that reads the level of liquid in a tank and sends the value to the ESP's AnalogIn pin. 
 
-EXAMPLE 1: a tank level sensor that outputs 0 when the tank is empty and 1023 when the tank is full. You, being human, would rather see empty and full expressed as a percentage from 0 to 100. When you instantiate your AnalogInput Sensor, do it with an `output_scale` of 100, like this:
+### EXAMPLE 1: a tank level sensor that outputs 0 when the tank is empty and 1023 when the tank is full.
+You, being human, would rather see empty and full expressed as a percentage from 0 to 100. When you instantiate your AnalogInput Sensor, do it with an `output_scale` of 100, like this:
 `auto* tank_level = new AnalogInput(pin, read_delay, config_path, 100);` // assume `pin`, read_delay`, and `config_path` are already defined in main.cpp
 AnalogInput will convert any value from empty (0) to full (1023) into the proper percentage from empty (0) to full (100). Ta da!
 
