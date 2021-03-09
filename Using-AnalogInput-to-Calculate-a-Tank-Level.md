@@ -17,9 +17,9 @@ However... tank levels are *supposed* to be sent to Signal K as a "ratio" - a nu
 ### EXAMPLE 2: a sensor that outputs 0 when the tank is empty, but something less than 1023 when the tank is full
 It will be very unusual for your sensor to output its full scale value (1023 in our first example) when the tank is full. Far more likely is that it will output a value less than its full scale value - let's say it outputs 826 when the tank is full. To keep this relatively simple, we'll still assume the output is 0 when the tank is empty.
 
-empty_value = 0
-full_value = 826
-range = full_value minus empty_value = 826 - 0 = 826
+- empty_value = 0
+- full_value = 826
+- range = full_value minus empty_value = 826 - 0 = 826
 
 We still want to express our final output as a percentage of full, so now, a value of 826 should be output as 100 (percent). A little algebra:
 
