@@ -32,7 +32,7 @@ So if you set `output_scale` to 124, a reading of 826 will be 100 on that scale.
 The simple formula for you to use to calculate your output_scale is:
 
 - output_scale = 1024 / range x 100
-or even simpler:
+- or even simpler:
 - output_scale = 102400 / range (102400 / 826 = 123.9709443, which you can round to 124)
 ```
 auto* tank_level = new AnalogInput(pin, read_delay, config_path, 124);
