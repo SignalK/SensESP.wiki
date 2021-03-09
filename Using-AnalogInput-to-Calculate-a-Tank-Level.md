@@ -12,7 +12,7 @@ auto* tank_level = new AnalogInput(pin, read_delay, config_path, 100);
 ```
 AnalogInput will convert any value from empty (0) to full (1023) into the proper percentage from empty (0) to full (100). Ta da!
 
-However... tank levels are supposed to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 100 for the `output_scale`, you need to divide it by 100: 100 / 100 = 1.
+However... tank levels are *supposed* to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 100 for the `output_scale`, use 1 to express the value as a ratio.
 
 ### EXAMPLE 2: a sensor that outputs 0 when the tank is empty, but something less than 1023 when the tank is full
 It will be very unusual for your sensor to output its full scale value (1023 in our first example) when the tank is full. Far more likely is that it will output a value less than its full scale value - let's say it outputs 826 when the tank is full. To keep this relatively simple, we'll still assume the output is 0 when the tank is empty.
@@ -39,7 +39,7 @@ auto* tank_level = new AnalogInput(pin, read_delay, config_path, 124);
 ``` 
 will convert any value from 0 - 826 into the appropriate percentage, 0 - 100.
 
-However... tank levels are supposed to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 124 for the `output_scale`, you need to divide it by 100: 124 / 100 = 1.24.
+However... tank levels are *supposed* to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 124 for the `output_scale`, you need to divide it by 100: 124 / 100 = 1.24.
 
 ### EXAMPLE 3: a sensor that outputs something other than 0 when the tank is empty
 Not only is it unlikely that your sensor will output 1023 when the tank is full, it's also unlikely to output 0 when the tank is empty. It's far more likely to output some small-ish value, like 43. When that happens, we're going to have to do two things to get our 0 - 100% scaled output: we have to get the proper scale, and we also have to have an `offset`, to compensate for the fact that empty = 43. 
@@ -94,7 +94,7 @@ auto* tank_level = new AnalogInput(pin, read_delay, analog_in_config_path);
 tank_level->connect_to(new Linear(0.1055, -4.536))
           ->connect_to(new SKOutputNumber(sk_path));
 ```
-However... tank levels are supposed to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 0.1055 for the `multiplier`, you need to divide it by 100: 0.1055 / 100 = 0.001055. And the `offset` needs to be divided by 100, too: -4.536 / 100 = -0.04536.
+However... tank levels are *supposed* to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 0.1055 for the `multiplier`, you need to divide it by 100: 0.1055 / 100 = 0.001055. And the `offset` needs to be divided by 100, too: -4.536 / 100 = -0.04536.
 
 
 ### ADVANCED EXAMPLE: Outputting something other than a percentage or a ratio (number of "flushes" for a blackwater tank)
