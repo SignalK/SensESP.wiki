@@ -80,13 +80,13 @@ multiplier = 1 / divisor (1 / 9.48 = 0.1055), and prove it with the same three s
 
 So, by making Linear's `multiplier` = 0.1055 and `offset` = -4.536, it will convert any value from  AnalogInput into a percentage from 0 - 100.
 
-Here are your important numbers and formulas for this example:
-- empty_value
-- full_value
-- range = full_value - empty_value
-- divisor = range / 100
-- multiplier = 1 / divisor
-- offset = 100 - full_value x multiplier
+Here are your important numbers and formulas for this example (with example numbers):
+- empty_value (43)
+- full_value (991)
+- range = full_value - empty_value (991 - 43 = 948)
+- divisor = range / 100 (948 / 100 = 9.48)
+- multiplier = 1 / divisor (1 / 9.48 = 0.1055)
+- offset = 100 - full_value x multiplier (100 - (991 x 0.1055) = -4.536)
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
