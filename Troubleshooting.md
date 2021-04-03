@@ -44,7 +44,7 @@ If the Pi is to be permanently connected to a network with an ethernet cable, yo
 
 ### Can't Get Past Token Authorization
 
-If you see something like this, repeating over and over in your Serial Monitor, try a Device Reset. If SensESP gets to this point, you should be able to connect to it by going to its IP address (identified on the fourth line below) in a browser. That will bring up the device's menu, and "Reset device" is the last item on that menu. Choose it, and if necessary, restart your device with its Reset button. Keep watching the Serial Monitor - if you didn't hard-code your wifi SSID and password, you may have to go through the steps to configure those things again, and you'll definitely need to authorize a new access request from the SK Server.
+If you see something like this, repeating over and over in your Serial Monitor, try a Device Reset. If SensESP gets to this point, you should be able to connect to it by going to its IP address (identified on the fourth line below) in a browser. That will bring up the device's menu, and "Reset device" is the last item on that menu. Choose it, and if necessary, restart your device with its Reset button. Keep watching the Serial Monitor - if you didn't hard-code your wifi SSID and password in `main.cpp`, you may have to go through the steps to configure those things again, and you'll definitely need to authorize a new access request from the SK Server.
 
 ```
 (I) (connect)(C1) WSClient websocket connect attempt (state=0)
