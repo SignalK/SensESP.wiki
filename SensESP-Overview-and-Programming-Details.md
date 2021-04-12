@@ -149,7 +149,7 @@ analog_input->connectTo(new AnalogVoltage())
     ->connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate"))
     ->connectTo(new SKOutputNumber(sk_path, "/gen/temp/sk"));
 ```
-In this example, there is still only one Sensor (AnalogInput), but several Transform, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
+In this example, there is still only one Sensor (AnalogInput), but several Transforms, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
 
 You can also include multiple Sensors, each with at least one Transform, in the same program, such as including both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
 
