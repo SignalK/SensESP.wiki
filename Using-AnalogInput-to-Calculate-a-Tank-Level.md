@@ -76,7 +76,7 @@ multiplier = 1 / divisor (1 / 9.48 = 0.1055), and prove it with the same three s
 
 - 43 x 0.1055 = 4.536: add the `offset` (-4.536), and you get 0%.
 - (43 + 474) x 0.1055 = 54.546: add the `offset` (-4.536), and you get 50%.
-- 991 x 0.1055 = 104.551: add the `offset` (-4.536), and you get 100.015%, which rounds to 100%.
+- 991 x 0.1055 = 104.551: add the `offset` (-4.536), and you get 100%.
 
 So, by making Linear's `multiplier` = 0.1055 and `offset` = -4.536, it will convert any value from  AnalogInput into a percentage from 0 - 100.
 
