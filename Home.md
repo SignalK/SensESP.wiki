@@ -8,3 +8,5 @@ If you would like to contribute code to SensESP, you must follow these guideline
 [Calculating a Tank Level](https://github.com/SignalK/SensESP/wiki/Using-AnalogInput-to-Calculate-a-Tank-Level) A very common, and surprisingly complex, question from SensESP users.
 
 [Troubleshooting](https://github.com/SignalK/SensESP/wiki/Troubleshooting)
+
+[Lambda Transform](https://github.com/SignalK/SensESP/wiki/WIP:-LambdaTransform-Tutorial)
