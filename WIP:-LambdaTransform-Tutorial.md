@@ -11,17 +11,17 @@ If you're already familiar with lambda expressions, and/or if you're a relativel
 If this is all new to you, let's get started!
 
 ## Example #1: A Very Basic LambdaTransform
-This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters other than `input`, which is the value coming into the Transform to be transformed. It will take an `int` as input and transform it into a `bool`: 1 will be transformed into `true` and `0` will be transformed into `false`. 
+This example will introduce all the parts of the LambdaTransform, but will use the simplest implementation: a function that takes no parameters other than `input`, which is the value coming into the Transform to be transformed. It will take an `int` as input and transform it into a `bool`: 0 will be transformed into `false` and anything that's not 0 will be transformed into `true`. 
 
 First, let's write the function that's going to do the work of this Transform, and describe the lambda expression syntax in the process.
 
 ```
 auto int_to_bool_function = [](int input) ->bool {
-     if (input == 1) {
-       return true;
-     }
-     else { // input == 0
+     if (input == 0) {
        return false;
+     }
+     else { // input != 0
+       return true;
      }
 };
 ```
