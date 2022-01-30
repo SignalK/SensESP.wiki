@@ -137,38 +137,11 @@ The only menu item that will always be present is "system", which has two sub-me
 
 The other menu item(s) (in this example, only "blackWater") are there only if you've provided a configuration path in the constructor of one or more of the Sensors and Transforms in `main.cpp`. Naming of these is important, and covered below.
 
-Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - one for the DigitalInputCounter Sensor, one for the Frequency Transform, and one for the SKOutputNumber Transform. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transforms.
-
-As of this writing (August 2020), here are the ** possible ** configurable parameters for each Sensor and Transform:
-
-** SENSORS **
-- ADS1x15: Read delay (Number of milliseconds between each read of the sensor)
-- AnalogInput: Read delay
-- BME280value, BMP280value, INA219value, MAX31856TC, SHT31value, UltrasonicSens: Read delay
-- DigitalInputValue, DigitalOutput: none
-- DigitalInputCounter: Read delay
-- GPSInput: none
-- OneWireTemperature: OneWire address (the unique address of the specific sensor being used)
-
-** TRANSFORMS **
-- AnalogVoltage: Max voltage of the MCU, Multiplier, Offset
-- AngleCorrection: Constant offset (value to be added, in radians); Minimum angle value (pi, or 0)
-- ChangeFilter: Minimum delta (Minimum difference in change of value before forwarding); Maximum delta (maximum difference in change of value to allow forwarding); Max skips (maximum number of consecutive filtered values before one is allowed through)
-- CurveInterpolator: input, output (each pair is added to the table of samples)
-- Difference: Input #1 multiplier, Input #2 multiplier
-- Frequency: Multiplier
-- Integrator: Multiplier
-- Linear: Multiplier; Constant offset
-- Median: Sample size (number of samples to take before outputting a value)
-- MovingAverage: Number of samples in average; Multiplier
-- NumericThreshold: minValue, maxValue, inRange (the value to output when the input is between minValue and maxValue)
-- VoltageDivider: Voltage in; Resistance (ohms) of R1
-- VoltageMultiplier: Ohms values of R1 and R2
-- SKOutputNumber, SKOutputInt, SKOutputBool, SKOutputString: Signal K data path
+Look at the three lines from the `rpm_counter.cpp` example above. There are three constructors - one for the DigitalInputCounter Sensor, one for the Frequency Transform, and one for the SKOutputFloat Transform. The latter two have a configuration path included as the last item in their parameter list, but the first one doesn't. That means that the first one - the DigitalInputCounter - has no values that can be configured "live", but the latter two do. Actually, it's a little more complicated than that, because it's not entirely consistent among all Sensors and Transforms.
 
 In every case of a configurable value, that value can be set in `main.cpp` with a parameter to the constructor of the Sensor or Transform. By making it configurable, it's easier to make adjustments to your output based on what you're seeing in the real world. For example, the Median Transform is used to smooth output from a "noisy" sensor. By making the "Sample size" configurable, you can experiment with different sample sizes while the MCU is running and outputting data to Signal K, so you can decide when you have the right sample size for your purposes.
 
-Even though a Sensor or Transform has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
+Even if a Sensor or Transform has the ability to be configurable, it won't be unless you provide a configuration path in the constructor when you use it in `main.cpp`. For example, 
 ```
 auto* analog_input = new AnalogInput();
 ```
@@ -176,22 +149,22 @@ creates an AnalogInput Sensor whose Read Delay will be the default 200 ms, and w
 ```
 auto* analog_input = new AnalogInput(250);
 ```
-creates a Sensor with a 250 ms Read Delay that still can't be adjusted in real time, because of the lack of a config_path parameter.
+creates a Sensor with a 250 ms Read Delay that still can't be adjusted in real time, because there is no config_path parameter.
 
 But
 ```
-auto* analog_input = new AnalogInput(250, "/analogInput");
+auto* analog_input = new AnalogInput(250, "/analogInputConfigPath");
 ```
-creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/analogInput"`).
+creates a Sensor with a 250 ms Read Delay that can be adjusted in real time, because of the presence of the config_path parameter (`"/analogInputConfigPath"`).
 
 Your configuration path parameter can be passed with a variable you create, like this:
 ```
-const char* sensor_config_path = "/analogInput";
+const char* sensor_config_path = "/analogInputConfigPath";
 auto* analog_input = new AnalogInput(250, sensor_config_path);
 ```
 or by putting the configuration path String directly into the parameter list of the constructor, like this:
 ```
-auto* analog_input = new AnalogInput(250, "/analogInput");
+auto* analog_input = new AnalogInput(250, "/analogInputConfigPath");
 ```
 
 ### Naming Configuration Paths
