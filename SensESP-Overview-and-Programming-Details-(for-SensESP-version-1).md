@@ -1,3 +1,7 @@
+NOTE: This document pertains to version 1 of SensESP. Version 2 was released in January 2022, and all documentation for that version is [here](https://signalk.org/SensESP/pages/getting_started/).
+
+*************************************
+
 SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP8266 or ESP32 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. (See [Sensors](#sensors) and [Transforms](#transforms) below.)
 
 It must be used with the PlatformIO IDE - it won't work with the Arduino IDE.
