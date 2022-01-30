@@ -56,7 +56,7 @@ Most (maybe all) of the examples include these lines:
   SensESPAppBuilder builder;
   sensesp_app = builder.get_app();
 ```
-which create an instance of the `SensESPAppBuilder`, which then creates an instance of `SensESPApp`, using all of its default values:
+which creates an instance of the `SensESPAppBuilder`, which then creates an instance of `SensESPApp`, using all of its default values:
 
 * Wifi credentials: by default, uses WiFiManager to present a UI for setting your wifi SSID and password.
 * Device name (aka "hostname"): named "SensESP" by default; uses the WiFiManager UI to change the device name if you want to.
@@ -88,41 +88,36 @@ sensesp_app = builder.set_wifi("boatWifi", "ah0yMatie!")
 The "system info ensors" aren't really sensors. They're data about the MCU that can be gathered by SensESP and sent to Signal K in a way that makes them look like the data from a "real" sensor. In part, this was done to give you some data to see from SensESP as soon as you get it running on your MCU, to see that it's all working. But some of the data could be useful to see in Signal K, such as "uptime" (to give you a quick way to know that a particular MCU is still connected and sending data). See [the source code](https://github.com/SignalK/SensESP/blob/main/src/sensesp_app_builder.h) to see if any new ones have been added. Here's how you enable any of them individually by adding them to the "builder" section, above:
 
 * `enable_uptime_sensor()` - the number of seconds that the MCU has been running since last restart
-* `enable_system_hz_sensor` - current clock speed of the MCU's microprocessor, updated every second
-* `enable_free_mem_sensor` - current free memory on the MCU, updated every second
-* `enable_ip_address_sensor` - IP address of the MCU on the network
-* `enable_wifi_signal_sensor` - current wifi signal strength, updated every second
+* `enable_system_hz_sensor()` - current clock speed of the MCU's microprocessor, updated every second
+* `enable_free_mem_sensor()` - current free memory on the MCU, updated every second
+* `enable_ip_address_sensor()` - IP address of the MCU on the network
+* `enable_wifi_signal_sensor()` - current wifi signal strength, updated every second
 * `enable_system_info_sensors()` - enables all of these
 
 ### Sensors
-A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transform. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. The combination of a BME280 Sensor (the software) and a BME280value Sensor (also software) knows how to read the temperature, humidity, and pressure from a phyical Adafruit BME280 sensor.
-
-Code to read from many sensors is built-in to SensESP. You can browse a list of them [here](https://github.com/SignalK/SensESP/tree/master/src/sensors). Code to read even more sensors can be found [here](https://github.com/SensESP).
+A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to some kind of consumer, usually a Transform. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. Most external sensors (such as a BMP280 temperature and pressure sensor) can be read with a SensESP class called `RepeatSensor`, which you can [learn about here](https://signalk.org/SensESP/pages/tutorials/bmp280/). Some external sensors, such as the 1-Wire temperature sensors, require a library specifically written to make it easy to interface with SensESP. All "official" add-on libraries are [here](https://github.com/SensESP), but anyone can create their own.
 
 ### Transforms
-A Transform is a class that takes a value as input (from a Sensor, or from another Transform), does something with that value (transforms it), then outputs the new value, either to another Transform, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is these three lines:
+A Transform is a class that takes a value as input (from a Sensor, or from another Transform), does something with that value (transforms it), then outputs the new value, either to another Transform, or to the Signal K server. In the `rpm_counter.cpp` example referred to above, the meat of the code is this section:
 ```
-auto* sensor = new DigitalInputCounter(D5, INPUT_PULLUP, RISING, read_delay);
+auto* sensor = new DigitalInputCounter(pin, INPUT_PULLUP, RISING, read_delay);
 
-sensor
-    ->connectTo(new Frequency(multiplier, config_path_calibrate))
-    ->connectTo(new SKOutputNumber(sk_path, config_path_skpath));
+  sensor->connect_to(new Frequency(multiplier, config_path_calibrate))  
+        ->connect_to(new SKOutputFloat(sk_path, config_path_skpath));
 ```
-The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transform of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputNumber. SKOutputNumber is a special Transform whose purpose is to send a value to the Signal K server.
+The first line instantiates a Sensor of type DigitalInputCounter. The second line is a Transform of type Frequency - it takes a raw number from the DigitalInputCounter Sensor and converts it to hertz, then passes it along to SKOutputFloat. SKOutputFloat is a special Transform whose purpose is to send a float value to the Signal K server.
 
 A much more complex example is `temperature_sender.cpp`, where the meat of the program is this:
 ```
 auto* analog_input = new AnalogInput();
 
 analog_input->connectTo(new AnalogVoltage())
-    ->connectTo(new VoltageDividerR2(R1, Vin, "/gen/temp/sender"))
-    ->connectTo(new TemperatureInterpreter("/gen/temp/curve"))
-    ->connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate"))
-    ->connectTo(new SKOutputNumber(sk_path, "/gen/temp/sk"));
+            ->connectTo(new VoltageDividerR2(R1, Vin, "/gen/temp/sender"))
+            ->connectTo(new TemperatureInterpreter("/gen/temp/curve"))
+            ->connectTo(new Linear(1.0, 0.0, "/gen/temp/calibrate"))
+            ->connectTo(new SKOutputFloat(sk_path, "/gen/temp/sk"));
 ```
 In this example, there is still only one Sensor (AnalogInput), but several Transforms, all required to turn the raw value from the Analog Input pin on the MCU into a temperature that's sent to the Signal K server.
-
-You can also include multiple Sensors, each with at least one Transform, in the same program, such as including both of the examples above into the same `main.cpp`, one after the other. (TODO - add such an example to /examples.)
 
 ### Configuration Paths
 Some Sensors and Transform have parameters that can be configured "live", by accessing the MCU through its IP address, entered as a URL in any browser. For example, entering `192.168.1.236` (the IP address of the MCU I'm currently using as my example) in a browser will bring up the following web page that's hosted by the MCU itself:
