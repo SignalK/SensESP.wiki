@@ -49,60 +49,50 @@ In a Platformio Project, the primary source code file is called `main.cpp`. When
 Open `/YourProjectName/src/main.cpp`. The default template is for the Arduino IDE, but a SensESP `main.cpp` file will look very different. Replace the contents of `main.cpp` with the contents of one of the SensESP examples in https://github.com/SignalK/SensESP/tree/main/examples. (This is a good one to start with: https://github.com/SignalK/SensESP/blob/main/examples/analog_input.cpp.) Check that the settings (pin numbers, etc.) match your hardware. Then click on the checkmark icon on the blue status bar along the bottom of your screen. (That's the "Build" shortcut.) If the build succeeds, you can plug in your ESP board and press "Upload and Monitor".
 
 ### Hard-coding Certain Program Attributes
-All of the serious work of a SensESP program happens within an object called the SensESPApp.
+Most (maybe all) of the examples include these lines:
 
 ```
-// Option 2: Create a SensESPAppBuilder object, then set some or all of the program
-// attributes. Note that if you use the "builder", you do NOT specifically create an instance
-// of the SensESPApp - that's done by the builder when you call "get_app()" on the last line.
-// Note also that there are more attributes you can set with the "builder" than by passing
-// parameters to the SensESPApp constructor.
-
+  // Create the global SensESPApp() object.
   SensESPAppBuilder builder;
+  sensesp_app = builder.get_app();
+```
+which create an instance of the `SensESPAppBuilder`, which then creates an instance of `SensESPApp`, using all of its default values:
 
-  // Set whatever options you want, then create the global SensESPApp() object with get_app():
-  sensesp_app = builder.set_standard_sensors(UPTIME)
-              ->set_hostname("SensESPtest")
-              // ->set_sk_server("10.10.10.1", 3000) // Don't specify server address or port
-              ->set_wifi("boatWifi", "ahoyMatie!")
-              ->set_led_pin(13);
-              ->set_led_blinker(true, 1000, 2500, 4000);
+* Wifi credentials: by default, uses WiFiManager to present a UI for setting your wifi SSID and password.
+* Device name (aka "hostname"): named "SensESP" by default; uses the WiFiManager UI to change the device name if you want to.
+* Signal K address and port: by default, uses mDNS to locate the server automatically.
+* OTA (over-the-air) updates: disabled by default.
+* System Info "sensors": data about the device that's sent to Signal K; disabled by default.
+
+Any, or all, of these defaults can be overridden with `SensESPAppBuilder`, as follows:
+
+```
+  // Create the global SensESPApp() object.
+  SensESPAppBuilder builder;
+  sensesp_app = builder.set_hostname("EngineMonitor") // 32 character max, no spaces
+                ->set_wifi("boatWifi", "ah0yMatie!") // SSID and password
+                ->set_sk_server("10.10.10.1", 3000)
+                ->enable_ota("ota_pw_that_you_want")
+                ->enable_system_info_sensors()  // enables all of them - see below
+                ->get_app();
+```
+ 
+You can use as many of the "set / enable" options as you want, and either comment out, or just not use, any of the others. For example, you may want to specify only the wifi credentials:
+
+```
+sensesp_app = builder.set_wifi("boatWifi", "ah0yMatie!")
               ->get_app(); 
 ```
-You can use as many of the "set" options as you want, and either comment out, or just not use, any of the others. For example, you may want to specify the "standard sensors" you want to see in Signal K (see below) and the wifi credentials, like this:
-```
-sensesp_app = builder.set_standard_sensors(UPTIME)
-              ->set_wifi("boatWifi", "ahoyMatie!")
-              ->get_app(); 
-```
-Here are all of the builder's "set" options, explained (code is in [sensesp_app_builder.h](https://github.com/SignalK/SensESP/blob/master/src/sensesp_app_builder.h)):
-- `set_wifi(String ssid, String password)` - sets the SSID and password of the wifi network you want the MCU to connect to. If you don't use `set_wifi`, SensESP will create a wifi access point called "Configure Sensesp" for you to configure your wifi credentials. Unless your wifi SSID and/or password is expected to change, it's easier to hard-code it with `set_wifi`(If you use `set_wifi`, you won't be able to edit these things in the normal Configuration UI later. To change them, you'll need to edit `main.cpp`, then build and upload again.).
 
-- `set_sk_server(String address, uint16_t port)` - sets the IP address and port on which your Signal K Server can be found. See above for example usage. If you don't use `set_sk_server`, SensESP will attempt to use mDNS to locate the server, but there have been some issues with this working 100% reliably, which is why this option was added.
+### System Info Sensors
+The "system info ensors" aren't really sensors. They're data about the MCU that can be gathered by SensESP and sent to Signal K in a way that makes them look like the data from a "real" sensor. In part, this was done to give you some data to see from SensESP as soon as you get it running on your MCU, to see that it's all working. But some of the data could be useful to see in Signal K, such as "uptime" (to give you a quick way to know that a particular MCU is still connected and sending data). See [the source code](https://github.com/SignalK/SensESP/blob/main/src/sensesp_app_builder.h) to see if any new ones have been added. Here's how you enable any of them individually by adding them to the "builder" section, above:
 
-- `set_standard_sensors(StandardSensors sensors = ALL)` - see below.
-
-- `set_led_pin(int led_pin)` - sets the pin that will be used by `led_blinker` to indicate the network status. For an ESP8266, this will default to the LED_BUILTIN pin on the MCU. ESP32's don't have an LED_BUILTIN defined - consult the documentation for your particular ESP32 to see if there's an LED pin you can use.
-
-- `set_led_blinker(bool enabled, int websocket_connected, int wifi_connected, int offline)` - sets the time, in miliseconds, that each of the three "network status" indicators flash on and off. In the first example above, the LED will flash on and off every 1 second to indicate "websocket connected"; every 2.5 seconds for "wifi connected", and every 4 seconds for "offline". If you don't use `set_led_blinker`, the defaults are 200, 1000, and 5000 ms, respectively.
-
-- `set_hostname(String hostname)` - sets the name of the ESP Device, to appear in various places in Signal K. If you don't use `set_hostname`, it will default to "SensESP". If you do use `set_hostname`, it will be hard-coded, and not editable in the Configuration UI.
-
-### Standard Sensors
-The "standard sensors" aren't really sensors. They're data about the MCU that can be gathered by SensESP and sent to Signal K in a way that makes them look like the data from a "real" sensor. In part, this was done to give you some data to see from SensESP as soon as you get it running on your MCU, to see that it's all working. But some of the data could be useful to see in Signal K, such as UPTIME (to give you a quick way to know that a particular MCU is still connected and sending data). Here are the options - as of this writing, you may choose only one of them. (If you don't use `set_standard_sensors`, you will get all of them.) See [Hard-coding Certain Program Attributes](#hard-coding-certain-program-attributes) for instructions on how to set your selection.
-
-- UPTIME - number of seconds that the MCU has been running since last restart
-- FREQUENCY - clock speed of the MCU's microprocessor
-- FREE_MEMORY - remaining free memory on the MCU
-- IP_ADDRESS - IP address of the MCU on the network
-- WIFI_SIGNAL - wifi signal strength
-- ALL - all of the above - this is the default
-- NONE - none of the above
-
-### Pin Numbers
-ESP8266 pin numbers are referred to in code like this: D1, D2, etc.
-ESP32 pin numbers are referred to in code as integers: 1, 2, etc.
-In each case, make sure you're using the correct number for the pin, by looking at a pin layout diagram for your particular MCU.
+* `enable_uptime_sensor()` - the number of seconds that the MCU has been running since last restart
+* `enable_system_hz_sensor` - current clock speed of the MCU's microprocessor, updated every second
+* `enable_free_mem_sensor` - current free memory on the MCU, updated every second
+* `enable_ip_address_sensor` - IP address of the MCU on the network
+* `enable_wifi_signal_sensor` - current wifi signal strength, updated every second
+* `enable_system_info_sensors()` - enables all of these
 
 ### Sensors
 A "Sensor" in SensESP is a class that knows how to get data from an actual, physical sensor and pass it along to a Transform. For example, an AnalogInput Sensor knows how to read the AnalogIn pin on the MCU, and a DigitalInputCounter Sensor knows how to read a GPIO pin on the MCU using an interrupt. The combination of a BME280 Sensor (the software) and a BME280value Sensor (also software) knows how to read the temperature, humidity, and pressure from a phyical Adafruit BME280 sensor.
