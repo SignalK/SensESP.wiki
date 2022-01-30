@@ -89,13 +89,13 @@ tank_level->connect_to(new Linear(0.001055, -0.45365))
 ```
 
 ### ADVANCED EXAMPLE: Outputting something other than a percentage or a ratio (number of "flushes" for a blackwater tank)
-You may not always want to see your output as a percentage. In the case of a blackwater tank, it might be more useful to express the level in terms of "flushes", so that you'll know how many more times you can flush the head before you have to pump out. (This is how the author does it, and trust the author - it works really well!) The only difference in this example is that instead of using 100 (percent) in the formulas, you use the number of flushes that represents a full tank. This will be only an estimate, as each flush isn't exactly the same volume as every other flush, but it's close enough. Here's how you do it:
+You may not always want to see your output as a percentage. In the case of a blackwater tank, it might be more useful to express the level in terms of "flushes", so that you'll know how many more times you can flush the head before you have to pump out. (This is how the author does it, and trust the author - it works really well!) The only difference in this example is that instead of using 1.0 (ratio) in the formulas, you use the number of flushes that represents a full tank. This will be only an estimate, as each flush isn't exactly the same volume as every other flush, but it's close enough. Here's how you do it:
 
-In your `main.cpp` start by using only AnalogInput connected to SKOutputNumber:
+In your `main.cpp` start by using only AnalogInput connected to SKOutputFloat:
 ```
 // notice that `output_scale` is not provided, so the default of 1024 is used
 auto* tank_level = new AnalogInput(pin, read_delay, analog_in_config_path); 
-tank_level->connect_to(new SKOutputNumber(sk_path)); // assumes sk_path has already been defined
+tank_level->connect_to(new SKOutputFloat(sk_path)); // assumes sk_path has already been defined
 ```
 Get these two values for your tank: the value when the tank is empty, and the value when the tank is full (with example numers):
 
@@ -117,12 +117,12 @@ Here are the important values and formulas, with our example numbers:
 - avg_flush (21)
 - total_flushes (45)
 - multiplier = 1 / avg_flush (1 / 21 = 0.0476)
-- offset = total_flushes - (full_value x multiplier)  (45 - (991 x 0.0476) = 45 - 47.1716 = -2.1716)
+- offset = empty_value x multiplier x -1.0 (43 x 0.0476 x -1.0 = −2.0468
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
 auto* tank_level = new AnalogInput(pin, read_delay, analog_in_config_path);
-tank_level->connect_to(new Linear(0.0476, -2.1716))
-          ->connect_to(new SKOutputNumber(sk_path));
+tank_level->connect_to(new Linear(0.0476, -2.0468))
+          ->connect_to(new SKOutputFloat(sk_path));
 ```
-Note that this approach doesn't actually "count" flushes; instead, it estimates the number of remaining flushes until full. As noted above, it works great! And in this case, we do NOT want to send the value to Signal K as a ratio, as we did in the other examples, so these calculated values for `multiplier` and `offset` are the ones to use.
+Note that this approach doesn't actually "count" flushes; instead, it estimates the number of flushes that have occurred since empty. When displayed on a gauge with a range of 0 to total_flushes, you can always see about how many more flushes you have until full. As noted above, it works great!
