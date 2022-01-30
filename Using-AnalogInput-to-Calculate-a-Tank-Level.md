@@ -19,7 +19,7 @@ It will be very unusual for your sensor to output its full scale value (1023 in 
 
 - empty_value = 0
 - full_value = 826
-- range = full_value minus empty_value = 826 - 0 = 826
+- range = full_value - empty_value = 826 - 0 = 826
 
 We still want to express our final output as a ratio of fullness, so now, a value of 826 should be output as 1.0:
 
@@ -49,9 +49,9 @@ tank_level->connect_to(new SKOutputFloat(sk_path)); // assumes sk_path has alrea
 ```
 Get these two values for your tank: the value when the tank is empty, and the value when the tank is full (with examples):
 
-- empty_value (43)
-- full_value (991)
-- range = full_value minus empty_value (991 - 43 = 948)
+- empty_value (`43`)
+- full_value (`991`)
+- range = full_value - empty_value (`991 - 43 = 948`)
 
 Calculate the multiplier:
 * multiplier = 1 / range
@@ -67,19 +67,16 @@ Proof:
 * Empty = 43 x 0.001055 = 0.045365 + (-0.045365) = 0.000
 * Full = 991 x 0.001055 = 1.045505 + (-0.045365) = 1.00014 (round to 1.000)
 * Half-full = (empty_value + full_value) / 2 x multiplier + offset
-            (43 + 991) / 2 x 0.001055 + (-0.045365) = 0.50007 (round to 0.5001)
-            
-
-
+              (43 + 991) / 2 x 0.001055 + (-0.045365) = 0.50007 (round to 0.5001)
 
 So, by making Linear's `multiplier` = 0.001055 and `offset` = -0.045365, it will convert any value from AnalogInput into a ratio from 0.0 to 1.0.
 
 Here are your important numbers and formulas for this example (with example numbers):
-- empty_value (43)
-- full_value (991)
+- empty_value (`43`)
+- full_value (`991`)
 - range = full_value - empty_value (`991 - 43 = 948`)
 - multiplier = 1.0 / range (`1 / 948 = 0.001055`)
-- offset = empty_value x multiplier x -1.0 (`43 x 0.001055 x -1.0 = -0.45365)
+- offset = empty_value x multiplier x -1.0 (`43 x 0.001055 x -1.0 = -0.45365`)
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
@@ -99,25 +96,25 @@ tank_level->connect_to(new SKOutputFloat(sk_path)); // assumes sk_path has alrea
 ```
 Get these two values for your tank: the value when the tank is empty, and the value when the tank is full (with example numers):
 
-- empty_value (43)
-- full_value (991)
-- range = full_value minus empty_value (991 - 43 = 948)
+- empty_value (`43`)
+- full_value (`991`)
+- range = full_value minus empty_value (`991 - 43 = 948`)
 
 In addition, you need to know the value of an average flush:
-- with the tank not close to being full, record the value: (354)
-- flush the head 3 times, and record the value: (417)
-- calculate the average per flush: ((417 - 354) / 3 = 21)
+- with the tank not close to being full, record the value: (`354`)
+- flush the head 3 times, and record the value: (`417`)
+- calculate the average per flush: (`(417 - 354) / 3 = 21`)
 
-Now you know that your range is 948 and an average flush is 21, so you have about 45 flushes in a full tank. (948 / 21 = 45)
+Now you know that your range is 948 and an average flush is 21, so you have about 45 flushes in a full tank. (`948 / 21 = 45`)
 
 Here are the important values and formulas, with our example numbers:
-- empty_value (43)
-- full_value (991)
-- range (991 - 43 = 948)
-- avg_flush (21)
-- total_flushes (45)
-- multiplier = 1 / avg_flush (1 / 21 = 0.0476)
-- offset = empty_value x multiplier x -1.0 (43 x 0.0476 x -1.0 = −2.0468
+- empty_value (`43`)
+- full_value (`991`)
+- range (`991 - 43 = 948`)
+- avg_flush (`21`)
+- total_flushes (`45`)
+- multiplier = 1.0 / avg_flush (`1.0 / 21 = 0.0476`)
+- offset = empty_value x multiplier x -1.0 (`43 x 0.0476 x -1.0 = −2.0468`)
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
