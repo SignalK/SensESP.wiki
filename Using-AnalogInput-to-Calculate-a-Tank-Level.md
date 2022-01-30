@@ -64,28 +64,28 @@ To calculate the offset, we just multiply empty_value x multiplier, then make it
 * offset = -0.045365
 
 Proof:
-* Empty = 43 x 0.001055 = 0.045365 + (-0.045365) = 0.0
-* Full = 991 x 0.001055 = 1.045505 + (-0.04536) = 1.000145 (round to 1.000)
+* Empty = 43 x 0.001055 = 0.045365 + (-0.045365) = 0.000
+* Full = 991 x 0.001055 = 1.045505 + (-0.045365) = 1.00014 (round to 1.000)
 * Half-full = (empty_value + full_value) / 2 x multiplier + offset
-            (43 + 991) / 2 x 0.001055 + (-0.04536) = 0.500075 (round to 0.5001)
+            (43 + 991) / 2 x 0.001055 + (-0.045365) = 0.50007 (round to 0.5001)
             
 
 
 
-So, by making Linear's `multiplier` = 0.001055 and `offset` = -0.04536, it will convert any value from  AnalogInput into a ratio from 0.0 to 1.0.
+So, by making Linear's `multiplier` = 0.001055 and `offset` = -0.045365, it will convert any value from AnalogInput into a ratio from 0.0 to 1.0.
 
 Here are your important numbers and formulas for this example (with example numbers):
 - empty_value (43)
 - full_value (991)
 - range = full_value - empty_value (`991 - 43 = 948`)
 - multiplier = 1.0 / range (`1 / 948 = 0.001055`)
-- offset = empty_value x multiplier x -1.0 (`43 x 0.001055 x -1.0 = -0.4536)
+- offset = empty_value x multiplier x -1.0 (`43 x 0.001055 x -1.0 = -0.45365)
 
 Now, you add `Linear` to your `main.cpp` with your calculated `multiplier` and `offset` values:
 ```
 auto* tank_level = new AnalogInput(pin, read_delay, analog_in_config_path);
-tank_level->connect_to(new Linear(0.001055, -0.4536))
-          ->connect_to(new SKOutputNumber(sk_path));
+tank_level->connect_to(new Linear(0.001055, -0.45365))
+          ->connect_to(new SKOutputFloat(sk_path));
 ```
 
 ### ADVANCED EXAMPLE: Outputting something other than a percentage or a ratio (number of "flushes" for a blackwater tank)
