@@ -21,25 +21,21 @@ It will be very unusual for your sensor to output its full scale value (1023 in 
 - full_value = 826
 - range = full_value minus empty_value = 826 - 0 = 826
 
-We still want to express our final output as a percentage of full, so now, a value of 826 should be output as 100 (percent). A little algebra:
+We still want to express our final output as a ratio of fullness, so now, a value of 826 should be output as 1.0. A little algebra:
 
-- 1024 / 826 = X / 100
-- 1.239709443 = X / 100
-- 1.239709443 x 100 = X / 100 x 100
-- 123.9709443 = X (round to 124)
+- 1024 / 826 = Y / 1.0
+- 1.239709443 = Y / 1.0
+- 1.239709443 = Y (round to 1.24)
 
-So if you set `output_scale` to 124, a reading of 826 will be 100 on that scale.
+So if you set `output_scale` to 1.24, a reading of 826 will be 1.0 on that scale.
 The simple formula for you to use to calculate your output_scale is:
 
-- output_scale = 1024 / range x 100
-- or even simpler:
-- output_scale = 102400 / range (102400 / 826 = 123.9709443, which you can round to 124)
-```
-auto* tank_level = new AnalogInput(pin, read_delay, config_path, 124);
-``` 
-will convert any value from 0 - 826 into the appropriate percentage, 0 - 100.
+- output_scale = 1024 / range
 
-However... tank levels are *supposed* to be sent to Signal K as a "ratio" - a number between 0 and 1, where 0 is empty and 1 is full. So, instead of using 124 for the `output_scale`, you need to divide it by 100: 124 / 100 = 1.24.
+```
+auto* tank_level = new AnalogInput(pin, read_delay, config_path, 1.24);
+``` 
+will convert any value from 0 - 826 into the appropriate ratio, 0.0 to 1.0.
 
 ### EXAMPLE 3: a sensor that outputs something other than 0 when the tank is empty
 Not only is it unlikely that your sensor will output 1023 when the tank is full, it's also unlikely to output 0 when the tank is empty. It's far more likely to output some small-ish value, like 43. When that happens, we're going to have to do two things to get our 0 - 100% scaled output: we have to get the proper scale, and we also have to have an `offset`, to compensate for the fact that empty = 43. 
