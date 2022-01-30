@@ -1,6 +1,6 @@
 ### Contributing Code to SensESP
 
-If you like SensESP and want to make it even better, please do! It's written in C++ and uses some JSON. There are always some active Issues that you could tackle here on the GitHub page, or feel free to write the interface for a new Sensor, or create a new Transport - there are lots of great examples of these two things. But if you're going to contribute, follow these guidelines:
+If you like SensESP and want to make it even better, please do! It's written in C++ and uses some JSON. There are always some active Issues that you could tackle here on the GitHub page, or feel free to write the interface for a new Sensor, or create a new Transform - there are lots of great examples of these two things. But if you're going to contribute, follow these guidelines:
 
 - New contributions should follow [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) whenever reasonable. SensESP doesn't have anything to do with Google but they just provide a well-written and reasonable style guide, and rather than start arguing about every style detail, let's follow a guide written by some smart people. You don't have to read the whole guide (it's long and goes to rather obscure details) but things like naming and formatting should be followed whenever possible. The first revisions of SensESP were written following this style guide. Since then, SensESP hasn't stayed quite consistent, even on the API level. To quickly reformat existing source files in Visual Studio Code according to the preferred style, press Shift-Alt-F to apply the "Reformat Document" command.
 
@@ -12,9 +12,9 @@ If you like SensESP and want to make it even better, please do! It's written in 
 
 - If you reformat existing code, do that always in separate commits. It's very difficult to review PRs that mix functional changes and code reformatting in the same commits.
 
-- For your own benefit, it is recommended that you create a new Git branch for each PR. It doesn't necessarily change the end result, but it's very likely that you'll be asked to make some changes in the PR, and if you're working out of your master branch, you might end up in a world of pain. Hence, make a unique branch for each PR. If you don't already have a Git process that works perfectly, and that includes making a new branch for each PR, then please follow the steps below exactly.
+- For your own benefit, it is recommended that you create a new Git branch for each PR. It doesn't necessarily change the end result, but it's very likely that you'll be asked to make some changes in the PR, and if you're working out of your main branch, you might end up in a world of pain. Hence, make a unique branch for each PR. If you don't already have a Git process that works perfectly, and that includes making a new branch for each PR, then please follow the steps below exactly.
 
-- Do not commit PRs with internal merge commits. The information that you've merged changes from upstream at some point benefit no-one, probably not even you. You can avoid those merge commits by doing a `git pull --rebase upstream master` (or `git fetch` followed by `git rebase`, but that's more intricate) during your own work.
+- Do not commit PRs with internal merge commits. The information that you've merged changes from upstream at some point benefit no one, probably not even you. You can avoid those merge commits by doing a `git pull --rebase upstream main` (or `git fetch` followed by `git rebase`, but that's more intricate) during your own work.
 
 - Normally, you should not need to modify `platformio.ini` for your PR. However, if you're adding code that requires a new library dependency, add the dependency both to `library.json` and `platformio.ini`. If you have questions, the best place to discuss SensESP is on [Slack](https://signalk-dev.slack.com), in the `#sensors` channel.
 
@@ -55,7 +55,7 @@ All other Doxygen commenting key words are recognized, so use them if you like.
   `origin` is your GitHub page for your fork of SensESP: https://github.com/YOUR_GITHUB_NAME/SensESP.git.
   `upstream` is the main SensESP page: https://github.com/SignalK/SensESP.git.
 
-- You do all of your updating of files (code changes you make) to your "development directory" on your local computer, then copy them to your Git "working directory". From there, the changes become "commits", and are sent up to "origin". Because "origin" is a fork of the main SensESP repo (called "upstream"), you then use GitHub to make a Pull Request from "origin" to "upstream" (from your GitHub repo of the SensESP fork, to the main SensESP repo).
+- You do all of your updating of files (code changes you make) to your Git "working directory". From there, the changes become "commits", and are sent up to "origin". Because "origin" is a fork of the main SensESP repo (called "upstream"), you then use GitHub to make a Pull Request from "origin" to "upstream" (from your GitHub repo of the SensESP fork, to the main SensESP repo).
 
 - By always submitting your code changes in a new Git `branch`, your commits can't be mixed up with other commits (which causes big problems, which is why we strongly recommend all PRs to be in a separate branch).
 
@@ -77,11 +77,9 @@ At this point, you should try creating a fork and cloning it locally. Or, if you
 
 When working on the modifications, it is highly recommended to commit often. Creating a huge amount of changes and then trying to create good commits rarely works out well.
 
-The SensESP project targets both ESP8266 and ESP32. Even if you wouldn't have both hardware available, at least try to ensure you can build the project against both targets. Usually that already goes a long way.
-
 Once you think your work is shiny and perfect, you want to make a pull request. That's a two-stage process: you first need to push the changes to your own fork (that is, publish them somewhere), and then request that your changes are pulled into SensESP from your fork (hence, a "Pull Request").
 
-If your development work has taken some time, it is quite likely that some unrelated PRs have been merged to the main repository meanwhile. To make sure your work can still be applied, you need to pull those changes back to your own repo and then rebase your local branch onto the updated master.
+If your development work has taken some time, it is quite likely that some unrelated PRs have been merged to the main repository meanwhile. To make sure your work can still be applied, you need to pull those changes back to your own repo and then rebase your local branch onto the updated main branch.
 
 Some more detailed instructions follow.
 
@@ -89,9 +87,9 @@ Some more detailed instructions follow.
 
 3. Open terminal and go to the Git SensESP working directory (for example, ~/Documents/GitHubProjects/SensESP).
 
-4. `git checkout master`
+4. `git checkout main`
 
-5. `git pull --rebase upstream master` will pull down all changes from the main SensESP repo on GitHub and add them on your local Git repository. If you have made local changes in `master` (which you shouldn't have!), the upstream commits are inserted below your own ones. If same files have been modified locally and in the upstream, you may get a conflict. In that case google for "resolve git merge conflicts".
+5. `git pull --rebase upstream main` will pull down all changes from the main SensESP repo on GitHub and add them on your local Git repository. If you have made local changes in `main` (which you shouldn't have!), the upstream commits are inserted below your own ones. If some files have been modified locally and in the upstream, you may get a conflict. In that case google for "resolve git merge conflicts".
 
 6. `git checkout -b <newBranchName>` creates a new Git branch for all the changes in this PR, and checks it out.
 
@@ -107,7 +105,7 @@ Some more detailed instructions follow.
 
     IF YOU FORGOT A FILE: you can amend a commit before you push it to "origin" with the "--amend" modifier - see below.
 
-    IF YOU NEED TO CLEAN YOUR COMMITS: an interactive rebase is your friend: `git rebase -i master`.
+    IF YOU NEED TO CLEAN YOUR COMMITS: an interactive rebase is your friend: `git rebase -i main`.
 
 13. `git push --set-upstream origin <newBranchName>` pushes the commit to "origin", which is your SensESP fork page on GitHub.
 
@@ -144,7 +142,7 @@ In the platformio.ini file of the SensESP Project, add this in the `lib_deps` se
 Comment out the existing line in that section that points to the SensESP GitHub repo:
 `;    https://github.com/SignalK/SensESP.git`
 
-That tells PlatformIO to pull all the files for the SensESP library from your Git "working directory" on your computer, rather than from the latest master on SignalK/SensESP. It pulls files from there whenever there is no `.pio` directory in the Project. Then PlatformIO uses (compiles from) the ones that it has placed under the newly-created `.pio` directory.
+That tells PlatformIO to pull all the files for the SensESP library from your Git "working directory" on your computer, rather than from the latest main on SignalK/SensESP. It pulls files from there whenever there is no `.pio` directory in the Project. Then PlatformIO uses (compiles from) the ones that it has placed under the newly-created `.pio` directory.
 
 
 ### Miscellaneous Helpful Git Info
