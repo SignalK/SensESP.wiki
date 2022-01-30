@@ -6,7 +6,7 @@ The LambdaTransform gets its name from "lambda expressions", a programming conce
 
 In the LambdaTransform context, it is actually safe to ignore all that "theory of computation" nonsense. Since the lambda functions are assigned to a variable, they're not even that anonymous! They're just functions defined with an alternative syntax. Actually, for creating Transforms, you could use plain old ordinary functions, too! (In that case you'd just have to define them at a different location in the file because C++ doesn't support nested functions.)
 
-If you're already familiar with lambda expressions, and/or if you're a relatively experienced C++ developer, you may be able to learn all you need to learn about the LambdaTransform by looking at the [lambda_transform header file](https://github.com/SignalK/SensESP/blob/master/src/transforms/lambda_transform.h) and the [lambda_transform.cpp example](https://github.com/SignalK/SensESP/blob/master/examples/lambda_transform.cpp).
+If you're already familiar with lambda expressions, and/or if you're a relatively experienced C++ developer, you may be able to learn all you need to learn about the LambdaTransform by looking at the [lambda_transform header file](https://github.com/SignalK/SensESP/blob/main/src/sensesp/transforms/lambda_transform.h) and the [lambda_transform.cpp example](https://github.com/SignalK/SensESP/blob/main/examples/lambda_transform.cpp).
 
 If this is all new to you, let's get started!
 
