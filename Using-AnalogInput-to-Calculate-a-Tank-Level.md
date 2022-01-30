@@ -54,19 +54,19 @@ Get these two values for your tank: the value when the tank is empty, and the va
 - range = full_value minus empty_value (991 - 43 = 948)
 
 Calculate the multiplier:
-multiplier = 1 / range
-multiplier = 1 / 948
-multiplier = 0.001055
+* multiplier = 1 / range
+* multiplier = 1 / 948
+* multiplier = 0.001055
 
 To calculate the offset, we just multiply empty_value x multiplier, then make it negative:
-offset = empty_value x multiplier x -1.0
-offset = 43 x 0.001055 x -1.0
-offset = -0.045365
+* offset = empty_value x multiplier x -1.0
+* offset = 43 x 0.001055 x -1.0
+* offset = -0.045365
 
 Proof:
-Empty = 43 x 0.001055 = 0.045365 + (-0.045365) = 0.0
-Full = 991 x 0.001055 = 1.045505 + (-0.04536) = 1.000145 (round to 1.000)
-Half-full = (empty_value + full_value) / 2 x multiplier + offset
+* Empty = 43 x 0.001055 = 0.045365 + (-0.045365) = 0.0
+* Full = 991 x 0.001055 = 1.045505 + (-0.04536) = 1.000145 (round to 1.000)
+* Half-full = (empty_value + full_value) / 2 x multiplier + offset
             (43 + 991) / 2 x 0.001055 + (-0.04536) = 0.500075 (round to 0.5001)
             
 
