@@ -1,28 +1,26 @@
-SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP8266 or ESP32 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. (See [Sensors](#sensors) and [Transforms](#transforms) below.)
+SensESP is a library of functions that makes it relatively simple to create a program that will run on an ESP32 microcontroller ("MCU"), that collects data from various sensors, processes the data, and sends it along to a final "consumer", typically a Signal K server. (See [Sensors](#sensors) and [Transforms](#transforms) below.)
 
 It must be used with the PlatformIO IDE - it won't work with the Arduino IDE.
 
 As the end user, you create a new project in PlatformIO and then modify its `platformio.ini` and `main.cpp` files. When you create a new project, those two files will be very generic - don't use them. See the detailed instructions below for getting these two files properly set up.
 
-The best way to learn how to use SensESP is by looking at a few examples. In the `/examples` folder, `rpm_counter.cpp` is a good one to start with, as it illustrates a simple implementation - reading the value of a sensor connected to a GPIO pin on the MCU, converting that value to hertz (the native unit of measurement for a tachometer in Signal K), then sending the value in hertz to the Signal K server.
+The best way to learn how to use SensESP is by looking at [the Tutorials](https://signalk.org/SensESP/pages/tutorials/) and the examples. In the `/examples` folder, `rpm_counter.cpp` is a good one to start with, as it illustrates a simple implementation - reading the value of a sensor connected to a GPIO pin on the MCU, converting that value to hertz (the native unit of measurement for a tachometer in Signal K), then sending the value in hertz to the Signal K server.
 
 Note: if you're interested in just using SensESP in a new project, you should NOT begin modifying files in a cloned or downloaded SensESP directory tree. Instead, the only files you'll be working with are your Project's `main.cpp` and `platformio.ini`, following the instructions above. If you want to make changes or additions to the core SensESP functionality, see (https://github.com/SignalK/SensESP/wiki/Contributing-to-the-SensESP-Project).
 
 ### Getting a Good platformio.ini File
 In your Project's main directory, there's a file called `platformio.ini` that contains all of the details that PlatformIO needs to know in order to build your project properly. When you create a new PlatformIO Project, a `platformio.ini` is created for you, based on the ESP you chose in the process of creating the new Project. That file won't work for SensESP. This section guides you through the details of getting a good `platformio.ini` for SensESP.
 
-Once you have your new project open, open the `platformio.ini` file that's in your project's directory (NOT the one that you find if you go down into the .pio/libdeps/... folders). Save the file as "platformio.ini.auto".
+Once you have your new project open, open the `platformio.ini` file that's in your project's directory and save it as "platformio.ini.auto".
 
-Use File_New File to create a new, empty file. Copy-paste the entire contents of [the example platformio.ini file](https://github.com/SignalK/SensESP/blob/master/examples/platformio.ini) into this new file. Then File_Save this new file as "platformio.ini". Near the top of that file is a section that looks something like this:
+Create a new, empty file. Copy-paste the entire contents of [the example platformio.ini file](https://github.com/SignalK/SensESP/blob/main/examples/platformio.ini) into this new file. Then save this new file as "platformio.ini". Near the top of that file is a section that looks something like this:
 ```
 [platformio]
 ;set default_envs to whichever board(s) you use. Build/Run/etc processes those envs
 default_envs = 
-   ;esp32dev
-   d1_mini
-;   esp-wrover-kit
+   esp32dev
 ```
-See if your board is one of the boards in the list. (Look in the file you saved as `platformio.ini.auto` to see how your board is represented.) If your board is in that list, make sure that it's NOT commented out (that is, make sure the line it's on doesn't start with a semi-colon), and make sure that all the other boards in that section ARE commented out. You should now have a good `platformio.ini`, and can move on to working with `main.cpp` (see below).
+See if your board is one of the boards in the list. (Look in the file you saved as `platformio.ini.auto` to see how your board is represented.) If your board is in that list, make sure that it's NOT commented out, and make sure that all the other boards in that section ARE commented out. You should now have a good `platformio.ini`, and can move on to working with `main.cpp` (see below).
 
 If your board is NOT in that list, you need to do a few things:
 1. Add your board to the list. You'll know what to add by looking at the `board = ` section of `platformio.ini.auto`.
@@ -34,41 +32,24 @@ platform = espressif32
 board = your_board_name
 framework = arduino
 ```
-4. Copy one of these on a new line immediately after `[env:your_board_name]`: if your board is an ESP8266, copy this: `extends = espressif8266_base`; if your board is an ESP32, copy this: `extends = espressif32_base`.
+4. Copy this on a new line immediately after `[env:your_board_name]`: `extends = espressif32_base`.
 5. Comment out, or simply remove, the `platform = ` line. (It's already included in the "base" section that the previous line points to.)
 6. Comment out, or simply remove, the `framework = arduino` line. (It's already included in the global `[env]` section earlier in the file.)
 7. If there are other lines in the `[env:your_board_name]` section of `platformio.ini.auto`, you should leave them.
-8. If there are other sections (besides the `[env:your_board_name]` section) in `platformio.ini.auto`, they're there because PlatformIO thinks you need them, so you should copy them into the bottom of `platformio.ini`, too.
+8. If there are other sections (besides the `[env:your_board_name]` section) in `platformio.ini.auto`, they are there because PlatformIO thinks you need them, so you should copy them into the bottom of `platformio.ini`, too.
 9. Look through the entire `platformio.ini` file, looking at all of the comments, to determine if any of them pertain to your board or your project.
 
 Now you should have a `platformio.ini` that will work for your board, and that has all the settings that have been determined to be necessary for SensESP.
 
-Note that the `platformio.ini` file you now have points to the most recent "Release" version of SensESP. (`lib_deps = SignalK/SensESP`) It's the version that's in the branch called "latest" in the GitHub repo. If you want to use the `master` branch, which has all of the most recently-merged Pull Requests, you need to change that to `lib_deps = https://github.com/SignalK/SensESP`.
+Note that the `platformio.ini` file you now have points to the most recent "Release" version of SensESP. (`lib_deps = SignalK/SensESP`) It's the version that's in the branch called "latest" in the GitHub repo. If you want to use the `main` branch, which has all of the most recently-merged Pull Requests, you need to change that to `lib_deps = https://github.com/SignalK/SensESP`.
 
 ### Working with main.cpp
-In a Platformio Project, the primary source code file is called `main.cpp` (not `YourProject.ino` like it is in the Arduino IDE). When you create a new Project, PlatformIO creates a `main.cpp` for you, but you can't use it for SensESP.
+In a Platformio Project, the primary source code file is called `main.cpp`. When you create a new Project, PlatformIO creates a `main.cpp` for you, but you can't use it for SensESP.
 
-Open `/YourProjectName/src/main.cpp`. The default template is for the Arduino IDE, but a SensESP `main.cpp` file will look very different. Replace the contents of `main.cpp` with the contents of one of the SensESP examples in https://github.com/SignalK/SensESP/tree/master/examples. (This is a good one to start with: https://github.com/SignalK/SensESP/blob/master/examples/analog_input.cpp.) Check that the settings (pin numbers, etc.) match your hardware. Then click on the checkmark icon on the blue status bar along the bottom of your screen. (That's the "Build" shortcut.) If the build succeeds, you can plug in your ESP board and press "Upload and Monitor".
+Open `/YourProjectName/src/main.cpp`. The default template is for the Arduino IDE, but a SensESP `main.cpp` file will look very different. Replace the contents of `main.cpp` with the contents of one of the SensESP examples in https://github.com/SignalK/SensESP/tree/main/examples. (This is a good one to start with: https://github.com/SignalK/SensESP/blob/main/examples/analog_input.cpp.) Check that the settings (pin numbers, etc.) match your hardware. Then click on the checkmark icon on the blue status bar along the bottom of your screen. (That's the "Build" shortcut.) If the build succeeds, you can plug in your ESP board and press "Upload and Monitor".
 
 ### Hard-coding Certain Program Attributes
-All of the serious work of a SensESP program happens within an object called the SensESPApp. Prior to August 2020, every `main.cpp` file created an instance of that object with a line like this: `sensesp_app = new SensESPApp();`. It was decided to add the ability to set certain program attributes directly in main.cpp by using one of two different approaches: with the SensESPApp constructor, or using the C++ "builder pattern". Now, although the old way still works, you have the option to use either of these new approaches, which you'll see in some of the example files.
-```
-// Option 1: Create the SensESPApp with some program attributes passed as parameters
-// to the SensESPApp constructor:
-
-sensesp_app = new SensESPApp("sensesp-illum-example", "My WiFi SSID",
-                               "my_wifi_password", "skdev.lan", 80, NONE);
-```
-
-The parameters to the constructor, including their default values, are:
-
-```
-SensESPApp(String hostname = "SensESP", String ssid = "",
-             String wifi_password = "", String sk_server_address = "",
-             uint16_t sk_server_port = 0);
-```
-
-See below for a description of each of them.
+All of the serious work of a SensESP program happens within an object called the SensESPApp.
 
 ```
 // Option 2: Create a SensESPAppBuilder object, then set some or all of the program
