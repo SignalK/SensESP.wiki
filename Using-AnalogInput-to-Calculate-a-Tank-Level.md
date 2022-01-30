@@ -66,8 +66,9 @@ To calculate the offset, we just multiply empty_value x multiplier, then make it
 Proof:
 * Empty = 43 x 0.001055 = 0.045365 + (-0.045365) = 0.000
 * Full = 991 x 0.001055 = 1.045505 + (-0.045365) = 1.00014 (round to 1.000)
-* Half-full = (empty_value + full_value) / 2 x multiplier + offset
-              (43 + 991) / 2 x 0.001055 + (-0.045365) = 0.50007 (round to 0.5001)
+* Half-full:
+* (empty_value + full_value) / 2 x multiplier + offset
+* (43 + 991) / 2 x 0.001055 + (-0.045365) = 0.50007 (round to 0.5001)
 
 So, by making Linear's `multiplier` = 0.001055 and `offset` = -0.045365, it will convert any value from AnalogInput into a ratio from 0.0 to 1.0.
 
